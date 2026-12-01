@@ -216,11 +216,9 @@
         <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
       </div>
 
-      <img id="hero-image" class="hero-img"
-           alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
-      <p id="image-note" class="image-note" hidden>
-        Chưa tải được ảnh. Kiểm tra tệp <code>assets/anhnenxuan.png</code>.
-      </p>
+    <img class="hero-img"
+     src="./assets/anhnenxuan.png"
+     alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
     </section>
 
     <section id="gioi-thieu" class="panel" data-page hidden>
@@ -267,16 +265,6 @@
   <footer class="wrap">THPT Bùi Hữu Nghĩa · Ảnh, giá và số lượng minh họa</footer>
 
   <script>
-    const heroImage = document.getElementById("hero-image");
-
-    function showMissingHeroImage() {
-      heroImage.hidden = true;
-      document.getElementById("image-note").hidden = false;
-    }
-
-    heroImage.addEventListener("error", () => {
-      heroImage.addEventListener("error", showMissingHeroImage, { once: true });
-      heroImage.src = "./anhnenxuan.png";
     }, { once: true });
 
     heroImage.src = "./assets/anhnenxuan.png";
