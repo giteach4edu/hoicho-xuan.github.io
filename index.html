@@ -9,7 +9,6 @@
   <style>
     :root {
       --red: #a8222b;
-      --coral: #c93636;
       --ink: #572b26;
       --green: #346342;
       --cream: #fff9f2;
@@ -24,13 +23,11 @@
       min-height: 100vh;
       background: linear-gradient(160deg, #ffdadc, #fff3e9 75%);
       color: var(--ink);
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 1rem;
-      line-height: 1.55;
+      font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
     }
 
     .wrap {
-      width: min(900px, calc(100% - 16px));
+      width: min(900px, calc(100% - 24px));
       margin-inline: auto;
     }
 
@@ -38,12 +35,12 @@
 
     nav {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px 24px;
-      margin: 6px 0 22px;
-      padding: 12px clamp(14px, 3vw, 26px);
+      margin: 10px 0 20px;
+      padding: 10px clamp(14px, 3vw, 26px);
       border: 2px solid white;
       border-radius: 32px;
       background: var(--cream);
@@ -58,13 +55,15 @@
       text-decoration: none;
     }
 
-    .flower { font-size: 1.6rem; }
+    .flower { font-size: 1.5rem; }
     .menu { display: flex; flex-wrap: wrap; gap: 6px 24px; }
     .menu a, .back { font-weight: 700; text-underline-offset: 4px; }
 
     .hero {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      min-height: clamp(365px, 46vw, 410px);
       overflow: hidden;
       border: 2px solid white;
       border-radius: 28px;
@@ -74,48 +73,68 @@
 
     .hero-copy {
       align-self: center;
-      padding: clamp(16px, 4vw, 42px);
+      padding: clamp(20px, 4vw, 42px);
       padding-right: 14px;
     }
 
-    .school { margin: 0 0 10px; color: var(--green); font-weight: 800; }
-    .welcome { margin: 0; font-size: clamp(1rem, 2vw, 1.3rem); }
-    h1, h2 { color: var(--red); line-height: 1.2; }
+    .school { margin: 0 0 8px; color: var(--green); font-weight: 800; }
+    .welcome { margin: 0; font-size: 1.05rem; }
+    h1, h2 { color: var(--red); line-height: 1.15; }
 
     h1 {
-      margin: 10px 0 22px;
+      margin: 10px 0 16px;
       font-size: clamp(1.65rem, 4.9vw, 2.7rem);
-      line-height: 1.12;
       font-weight: 800;
     }
 
-    h1 span { display: block; color: var(--coral); font-size: 1.12em; }
-    h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    h1 span { display: block; font-size: 1.12em; }
+    h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 4vw, 2.7rem); }
     h3 { margin: 0; }
 
     .hero-img {
+      position: absolute;
+      inset: 0 0 0 45%;
       display: block;
-      width: 100%;
-      height: auto;
-      align-self: stretch;
-      aspect-ratio: 1 / 1;
+      width: 55%;
+      height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 57%;
+    }
+
+    .hero-actions {
+      display: grid;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
     }
 
     .cta {
       display: inline-block;
-      padding: 12px 22px;
-      border: 2px solid white;
+      padding: 9px 20px;
+      border: 2px solid transparent;
       border-radius: 999px;
-      background: linear-gradient(#d23c3c, #ad252c);
-      box-shadow: 0 5px 14px #a8222b30;
+      background: linear-gradient(#c93636, #a8222b);
       color: white;
       font-weight: 800;
+      text-align: center;
       text-decoration: none;
     }
 
-    .cta:hover { background: var(--red); }
+    .cta:hover { background: #901c24; }
+
+    .cta-outline {
+      border-color: var(--red);
+      background: transparent;
+      color: var(--red);
+    }
+
+    .cta-outline:hover { background: #fae1dd; }
+
+    .trial-note {
+      margin: 12px 0 0;
+      color: #73514c;
+      font-size: .875rem;
+    }
 
     .panel, .card, .product {
       border: 1px solid var(--line);
@@ -176,13 +195,27 @@
 
     .sold { background: #eee4df; color: #594344; }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-    footer { padding-block: 20px; font-size: .9rem; }
+    footer { padding-block: 18px; font-size: .875rem; }
 
     @media (max-width: 580px) {
       nav { justify-content: center; margin-bottom: 14px; }
-      .hero { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
-      .hero-copy { padding: 24px 16px; text-align: center; }
-      .hero-img { height: auto; aspect-ratio: 5 / 4; }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        border-radius: 22px;
+      }
+
+      .hero-copy { padding: 22px 16px; text-align: center; }
+      .hero-actions { margin-inline: auto; }
+
+      .hero-img {
+        position: static;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 4;
+      }
+
       h1 { font-size: clamp(1.85rem, 7vw, 2.7rem); }
     }
 
@@ -213,7 +246,15 @@
         <p class="school">THPT Bùi Hữu Nghĩa</p>
         <p class="welcome">Chào mừng các bạn đến với</p>
         <h1 tabindex="-1">Hội chợ Xuân <span>2026</span></h1>
-        <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
+
+        <div class="hero-actions">
+          <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
+          <a class="cta cta-outline" href="./dang-ky/index.html">
+            Đăng ký gian hàng
+          </a>
+        </div>
+
+        <p class="trial-note">Bản thử nghiệm · Dữ liệu minh họa</p>
       </div>
 
       <img class="hero-img"
@@ -225,26 +266,18 @@
       <a class="back" href="#trang-chu">Về trang chủ</a>
       <h2 tabindex="-1">Giới thiệu</h2>
       <p>
-        Hội chợ Xuân 2026 của Trường THPT Bùi Hữu Nghĩa là dịp để
-        các lớp và câu lạc bộ giới thiệu món ăn, thức uống và sản phẩm
-        do các bạn chuẩn bị.
+        Đây là trang web dùng để giới thiệu các gian hàng của lớp và câu lạc bộ
+        tại Hội chợ Xuân 2026 của Trường THPT Bùi Hữu Nghĩa. Các bạn có thể
+        khám phá từng gian hàng, xem ảnh sản phẩm, giá bán và số lượng còn
+        trên điện thoại.
+      </p>
+      <p>
+        Trang web đang trong giai đoạn thử nghiệm để học sinh trải nghiệm
+        cách giới thiệu sản phẩm và quản lý thông tin gian hàng bằng công nghệ.
+        Hình ảnh, giá bán và số lượng hiện tại là dữ liệu minh họa.
       </p>
       <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
     </section>
-    <div style="margin-top: 24px;">
-  <h3>Đăng ký gian hàng</h3>
-  <p>
-    Lớp hoặc câu lạc bộ của bạn muốn tham gia Hội chợ Xuân 2026?
-    Hãy điền biểu mẫu để đăng ký gian hàng và giới thiệu các mặt hàng dự kiến.
-  </p>
-
-  <a class="cta"
-     href="https://forms.gle/SqiyerYJ2mY7Wm8m8"
-     target="_blank"
-     rel="noopener noreferrer">
-    Đăng ký gian hàng
-  </a>
-</div>
 
     <section id="quy-dinh" class="panel" data-page hidden>
       <a class="back" href="#trang-chu">Về trang chủ</a>
@@ -260,11 +293,13 @@
     <section id="gian-hang" class="panel" data-page hidden>
       <a class="back" href="#trang-chu">Về trang chủ</a>
       <h2 tabindex="-1">Khám phá gian hàng</h2>
+
       <div class="filters" role="group" aria-label="Lọc gian hàng">
         <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
         <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
         <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
       </div>
+
       <div id="shop-list" class="grid"></div>
     </section>
 
@@ -276,10 +311,10 @@
     </section>
   </main>
 
-  <footer class="wrap">THPT Bùi Hữu Nghĩa · Ảnh, giá và số lượng minh họa</footer>
+  <footer class="wrap">THPT Bùi Hữu Nghĩa</footer>
 
   <script>
-    // Mỗi mặt hàng gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
+    // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
     const shops = [
       {
         id: "11a3", name: "11A3", type: "class",
@@ -367,7 +402,9 @@
         pageId = route;
       }
 
-      pages.forEach(page => { page.hidden = page.id !== pageId; });
+      pages.forEach(page => {
+        page.hidden = page.id !== pageId;
+      });
 
       if (moveFocus) {
         window.scrollTo(0, 0);
