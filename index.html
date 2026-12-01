@@ -24,7 +24,9 @@
       min-height: 100vh;
       background: linear-gradient(160deg, #ffdadc, #fff3e9 75%);
       color: var(--ink);
-      font: 1rem/1.5 ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
     }
 
     .wrap {
@@ -32,13 +34,15 @@
       margin-inline: auto;
     }
 
+    a { color: var(--red); }
+
     nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px 24px;
-      margin-block: 16px 24px;
+      margin: 16px 0 24px;
       padding: 10px clamp(14px, 3vw, 30px);
       border: 2px solid white;
       border-radius: 32px;
@@ -46,18 +50,17 @@
       box-shadow: 0 6px 20px #9d232215;
     }
 
-    a { color: var(--red); }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-weight: 900;
+      font-weight: 800;
       text-decoration: none;
     }
 
     .flower { font-size: 1.6rem; }
-    .menu { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 3vw, 36px); }
-    .menu a, .back { font-weight: 800; text-underline-offset: 4px; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+    .menu a, .back { font-weight: 700; text-underline-offset: 4px; }
 
     .hero {
       display: grid;
@@ -69,18 +72,22 @@
       box-shadow: 0 12px 32px #9d232219;
     }
 
-    .hero-copy { align-self: center; padding: clamp(22px, 5vw, 62px); }
-    .school { color: var(--green); font-weight: 900; margin: 0 0 10px; }
-    .welcome { margin: 0; font-size: clamp(1rem, 2vw, 1.35rem); }
-
-    h1, h2 { color: var(--red); line-height: 1.08; }
-    h1 {
-      margin: 10px 0 20px;
-      font-size: clamp(2.5rem, 5.3vw, 5.3rem);
-      font-weight: 950;
-      letter-spacing: -.04em;
+    .hero-copy {
+      align-self: center;
+      padding: clamp(22px, 4vw, 56px);
     }
-    h1 span { display: block; color: var(--coral); font-size: 1.2em; }
+
+    .school { margin: 0 0 10px; color: var(--green); font-weight: 800; }
+    .welcome { margin: 0; font-size: clamp(1rem, 2vw, 1.3rem); }
+    h1, h2 { color: var(--red); line-height: 1.2; }
+
+    h1 {
+      margin: 10px 0 22px;
+      font-size: clamp(2.1rem, 4.8vw, 4.6rem);
+      font-weight: 800;
+    }
+
+    h1 span { display: block; color: var(--coral); font-size: 1.12em; }
     h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 3rem); }
     h3 { margin: 0; }
 
@@ -88,10 +95,13 @@
       display: block;
       width: 100%;
       height: 100%;
+      min-height: 0;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      object-position: center 60%;
+      object-position: center;
     }
+
+    .image-note { padding: 22px; align-self: center; }
 
     .cta {
       display: inline-block;
@@ -101,9 +111,10 @@
       background: linear-gradient(#d23c3c, #ad252c);
       box-shadow: 0 5px 14px #a8222b30;
       color: white;
-      font-weight: 850;
+      font-weight: 800;
       text-decoration: none;
     }
+
     .cta:hover { background: var(--red); }
 
     .panel, .card, .product {
@@ -111,6 +122,7 @@
       border-radius: 20px;
       background: var(--cream);
     }
+
     .panel { padding: clamp(18px, 4vw, 42px); }
     .back { display: inline-block; margin-bottom: 16px; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
@@ -122,9 +134,10 @@
       background: white;
       color: var(--red);
       font: inherit;
-      font-weight: 750;
+      font-weight: 700;
       cursor: pointer;
     }
+
     .filters button[aria-pressed="true"] {
       background: var(--red);
       color: white;
@@ -139,15 +152,18 @@
     .card, .product { overflow: hidden; }
     .card { display: block; color: inherit; text-decoration: none; }
     .card:hover { border-color: var(--red); }
+
     .card img, .product img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
     }
+
     .card-copy { padding: 12px 14px; }
     .card-copy p { margin: 4px 0 0; }
-    .price { color: var(--red); font-size: 1.2rem; font-weight: 900; }
+    .price { color: var(--red); font-size: 1.2rem; font-weight: 800; }
+
     .stock {
       display: inline-block;
       margin-top: 6px;
@@ -155,8 +171,9 @@
       border-radius: 999px;
       background: #e4f2e5;
       color: #24563a;
-      font-weight: 750;
+      font-weight: 700;
     }
+
     .sold { background: #eee4df; color: #594344; }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     footer { padding-block: 20px; font-size: .9rem; }
@@ -165,15 +182,13 @@
       .hero { grid-template-columns: 1fr; }
       .hero-copy { padding: 24px 16px; text-align: center; }
       .hero-img { height: auto; aspect-ratio: 5 / 4; }
-      h1 { font-size: clamp(2.35rem, 8vw, 4.3rem); }
+      h1 { font-size: clamp(2.1rem, 8vw, 4.3rem); }
     }
 
     @media (max-width: 480px) {
       nav { justify-content: center; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .products { grid-template-columns: 1fr; }
-      .product { display: grid; grid-template-columns: 38% 1fr; }
-      .product img { height: 100%; min-height: 110px; }
     }
   </style>
 </head>
@@ -185,7 +200,6 @@
         <span class="flower" aria-hidden="true">🌸</span>
         Hội chợ Xuân 2026
       </a>
-
       <div class="menu">
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#quy-dinh">Quy định chung</a>
@@ -202,9 +216,11 @@
         <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
       </div>
 
-      <img class="hero-img"
-           src="assets/anhnenxuan.png"
-           alt="Các bạn học sinh chibi bên gian hàng bánh chưng và đèn lồng">
+      <img id="hero-image" class="hero-img"
+           alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
+      <p id="image-note" class="image-note" hidden>
+        Chưa tải được ảnh. Kiểm tra tệp <code>assets/anhnenxuan.png</code>.
+      </p>
     </section>
 
     <section id="gioi-thieu" class="panel" data-page hidden>
@@ -232,13 +248,11 @@
     <section id="gian-hang" class="panel" data-page hidden>
       <a class="back" href="#trang-chu">Về trang chủ</a>
       <h2 tabindex="-1">Khám phá gian hàng</h2>
-
       <div class="filters" role="group" aria-label="Lọc gian hàng">
         <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
         <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
         <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
       </div>
-
       <div id="shop-list" class="grid"></div>
     </section>
 
@@ -253,8 +267,21 @@
   <footer class="wrap">THPT Bùi Hữu Nghĩa · Ảnh, giá và số lượng minh họa</footer>
 
   <script>
-    // Sửa tên gian hàng, mặt hàng, giá và số lượng ở đây.
-    // Mỗi mặt hàng gồm: tên, giá, số lượng còn, đơn vị, số thứ tự ảnh.
+    const heroImage = document.getElementById("hero-image");
+
+    function showMissingHeroImage() {
+      heroImage.hidden = true;
+      document.getElementById("image-note").hidden = false;
+    }
+
+    heroImage.addEventListener("error", () => {
+      heroImage.addEventListener("error", showMissingHeroImage, { once: true });
+      heroImage.src = "./anhnenxuan.png";
+    }, { once: true });
+
+    heroImage.src = "./assets/anhnenxuan.png";
+
+    // Mỗi mặt hàng gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
     const shops = [
       {
         id: "11a3", name: "11A3", type: "class",
@@ -302,7 +329,7 @@
         .filter(shop => filter === "all" || shop.type === filter)
         .map(shop => `
           <a class="card" href="#gian-hang/${shop.id}">
-            <img src="assets/mon-${shop.products[0][4]}.webp" alt="">
+            <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
             <div class="card-copy">
               <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
               <p>${shop.category}</p>
@@ -318,7 +345,7 @@
       productList.innerHTML = shop.products
         .map(([name, price, stock, unit, image]) => `
           <article class="product">
-            <img src="assets/mon-${image}.webp" alt="${name}">
+            <img src="./assets/mon-${image}.webp" alt="${name}">
             <div class="card-copy">
               <h3>${name}</h3>
               <div class="price">${money.format(price)} đ</div>
