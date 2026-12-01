@@ -1,316 +1,369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ví quỹ Hội chợ Xuân</title>
+  <meta name="theme-color" content="#ffe2df">
+  <title>Hội chợ Xuân 2026 | THPT Bùi Hữu Nghĩa</title>
+
   <style>
+    :root {
+      --red: #a8222b;
+      --coral: #c93636;
+      --ink: #572b26;
+      --green: #346342;
+      --cream: #fff9f2;
+      --line: #f0cec4;
+    }
+
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
     body {
       margin: 0;
-      background: #f7f4ee;
-      color: #23332c;
-      font: 16px system-ui, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffdadc, #fff3e9 75%);
+      color: var(--ink);
+      font: 1rem/1.5 ui-rounded, "Trebuchet MS", system-ui, sans-serif;
     }
-    main { max-width: 980px; margin: auto; padding: 24px 16px; }
-    h1 { margin: 0 0 8px; }
-    h2 { font-size: 1.15rem; }
-    section {
+
+    .wrap {
+      width: min(1200px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-block: 16px 24px;
+      padding: 10px clamp(14px, 3vw, 30px);
+      border: 2px solid white;
+      border-radius: 32px;
+      background: var(--cream);
+      box-shadow: 0 6px 20px #9d232215;
+    }
+
+    a { color: var(--red); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .flower { font-size: 1.6rem; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 3vw, 36px); }
+    .menu a, .back { font-weight: 800; text-underline-offset: 4px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      overflow: hidden;
+      border: 3px solid white;
+      border-radius: 32px;
+      background: linear-gradient(125deg, #fff9f1, #ffdcdc);
+      box-shadow: 0 12px 32px #9d232219;
+    }
+
+    .hero-copy { align-self: center; padding: clamp(22px, 5vw, 62px); }
+    .school { color: var(--green); font-weight: 900; margin: 0 0 10px; }
+    .welcome { margin: 0; font-size: clamp(1rem, 2vw, 1.35rem); }
+
+    h1, h2 { color: var(--red); line-height: 1.08; }
+    h1 {
+      margin: 10px 0 20px;
+      font-size: clamp(2.5rem, 5.3vw, 5.3rem);
+      font-weight: 950;
+      letter-spacing: -.04em;
+    }
+    h1 span { display: block; color: var(--coral); font-size: 1.2em; }
+    h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    h3 { margin: 0; }
+
+    .hero-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 22px;
+      border: 2px solid white;
+      border-radius: 999px;
+      background: linear-gradient(#d23c3c, #ad252c);
+      box-shadow: 0 5px 14px #a8222b30;
+      color: white;
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .cta:hover { background: var(--red); }
+
+    .panel, .card, .product {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--cream);
+    }
+    .panel { padding: clamp(18px, 4vw, 42px); }
+    .back { display: inline-block; margin-bottom: 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+
+    .filters button {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
       background: white;
-      border: 1px solid #e5e5dc;
-      border-radius: 14px;
-      padding: 16px;
-      margin: 16px 0;
+      color: var(--red);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
     }
+    .filters button[aria-pressed="true"] {
+      background: var(--red);
+      color: white;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 14px;
     }
-    label { display: grid; gap: 6px; }
-    input, select, button { font: inherit; padding: 10px; border-radius: 8px; }
-    input, select { width: 100%; border: 1px solid #b8c5bd; background: white; }
-    button { background: #146344; color: white; border: 0; cursor: pointer; }
-    form > button { margin-top: 12px; }
-    .metric { background: #edf5ef; padding: 12px; border-radius: 10px; }
-    .metric strong { display: block; margin-top: 4px; font-size: 1.2rem; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 9px; }
-    td:last-child { white-space: nowrap; }
-    .delete { background: #9c3333; }
-    #status { min-height: 1.5em; }
-    .loss { color: #a22b2b; }
+
+    .card, .product { overflow: hidden; }
+    .card { display: block; color: inherit; text-decoration: none; }
+    .card:hover { border-color: var(--red); }
+    .card img, .product img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .card-copy { padding: 12px 14px; }
+    .card-copy p { margin: 4px 0 0; }
+    .price { color: var(--red); font-size: 1.2rem; font-weight: 900; }
+    .stock {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e4f2e5;
+      color: #24563a;
+      font-weight: 750;
+    }
+    .sold { background: #eee4df; color: #594344; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    footer { padding-block: 20px; font-size: .9rem; }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 24px 16px; text-align: center; }
+      .hero-img { height: auto; aspect-ratio: 5 / 4; }
+      h1 { font-size: clamp(2.35rem, 8vw, 4.3rem); }
+    }
+
+    @media (max-width: 480px) {
+      nav { justify-content: center; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .products { grid-template-columns: 1fr; }
+      .product { display: grid; grid-template-columns: 38% 1fr; }
+      .product img { height: 100%; min-height: 110px; }
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <h1>Ví quỹ Hội chợ Xuân</h1>
-  <p>Ghi vốn, bán hàng và theo dõi quỹ của lớp hoặc câu lạc bộ.</p>
+  <header class="wrap">
+    <nav aria-label="Điều hướng chính">
+      <a class="brand" href="#trang-chu">
+        <span class="flower" aria-hidden="true">🌸</span>
+        Hội chợ Xuân 2026
+      </a>
 
-  <section aria-labelledby="shop-title">
-    <h2 id="shop-title">Gian hàng</h2>
-    <form id="shop-form">
-      <div class="grid">
-        <label>Đang xem
-          <select id="shop"></select>
-        </label>
-        <label>Tên lớp hoặc CLB mới
-          <input id="shop-name" maxlength="60" placeholder="Ví dụ 11A3">
-        </label>
+      <div class="menu">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#quy-dinh">Quy định chung</a>
       </div>
-      <button type="submit">Thêm gian hàng</button>
-    </form>
-  </section>
+    </nav>
+  </header>
 
-  <section aria-labelledby="report-title">
-    <h2 id="report-title">Tổng kết quỹ</h2>
-    <div class="grid">
-      <div class="metric">Vốn đã góp<strong id="capital"></strong></div>
-      <div class="metric">Doanh thu<strong id="revenue"></strong></div>
-      <div class="metric">Chi phí<strong id="expense"></strong></div>
-      <div class="metric">Lãi/Lỗ<strong id="profit"></strong></div>
-      <div class="metric">Tiền mặt còn lại<strong id="cash"></strong></div>
-      <div class="metric">Quỹ qua chuyển khoản<strong id="bank"></strong></div>
-      <div class="metric">Tổng quỹ còn lại<strong id="balance"></strong></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="entry-title">
-    <h2 id="entry-title">Ghi giao dịch</h2>
-    <form id="entry-form">
-      <div class="grid">
-        <label>Loại giao dịch
-          <select id="type">
-            <option value="sale">Bán hàng</option>
-            <option value="expense">Chi phí</option>
-            <option value="capital">Góp vốn</option>
-          </select>
-        </label>
-        <label>Nội dung
-          <input id="description" required maxlength="100"
-                 placeholder="Ví dụ Nước chanh">
-        </label>
-        <label id="quantity-label">Số lượng
-          <input id="quantity" type="number" min="1" max="99999" step="1"
-                 value="1" required>
-        </label>
-        <label><span id="price-label">Đơn giá (đ)</span>
-          <input id="price" type="number" min="1" max="1000000000"
-                 step="1" required>
-        </label>
-        <label>Hình thức
-          <select id="method">
-            <option value="cash">Tiền mặt</option>
-            <option value="bank">Chuyển khoản</option>
-          </select>
-        </label>
+  <main class="wrap">
+    <section id="trang-chu" class="hero" data-page>
+      <div class="hero-copy">
+        <p class="school">THPT Bùi Hữu Nghĩa</p>
+        <p class="welcome">Chào mừng các bạn đến với</p>
+        <h1 tabindex="-1">Hội chợ Xuân <span>2026</span></h1>
+        <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
       </div>
-      <button type="submit">Lưu giao dịch</button>
-    </form>
-    <p id="status" role="status"></p>
-  </section>
 
-  <section aria-labelledby="history-title">
-    <h2 id="history-title">Lịch sử giao dịch</h2>
-    <p id="empty">Gian hàng chưa có giao dịch.</p>
-    <div class="table-wrap" id="history">
-      <table>
-        <thead>
-          <tr>
-            <th>Thời gian</th><th>Loại</th><th>Nội dung</th>
-            <th>Hình thức</th><th>Số tiền</th><th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </section>
-</main>
+      <img class="hero-img"
+           src="assets/hoi-xuan-chibi.webp"
+           alt="Các bạn học sinh chibi bên gian hàng bánh chưng và đèn lồng">
+    </section>
 
-<script>
-  const $ = (id) => document.getElementById(id);
-  const storageKey = "vi-quy-hoi-cho-xuan-v1";
-  const typeNames = {
-    sale: "Bán hàng",
-    expense: "Chi phí",
-    capital: "Góp vốn"
-  };
-  const methodNames = { cash: "Tiền mặt", bank: "Chuyển khoản" };
-  const currency = new Intl.NumberFormat("vi-VN");
-  const money = (amount) => `${currency.format(amount)} đ`;
+    <section id="gioi-thieu" class="panel" data-page hidden>
+      <a class="back" href="#trang-chu">Về trang chủ</a>
+      <h2 tabindex="-1">Giới thiệu</h2>
+      <p>
+        Hội chợ Xuân 2026 của Trường THPT Bùi Hữu Nghĩa là dịp để
+        các lớp và câu lạc bộ giới thiệu món ăn, thức uống và sản phẩm
+        do các bạn chuẩn bị.
+      </p>
+      <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
+    </section>
 
-  let state = {
-    selected: 0,
-    shops: [{ name: "Gian hàng mẫu", entries: [] }]
-  };
+    <section id="quy-dinh" class="panel" data-page hidden>
+      <a class="back" href="#trang-chu">Về trang chủ</a>
+      <h2 tabindex="-1">Quy định chung</h2>
+      <p><strong>Nội dung mẫu để nhà trường duyệt.</strong></p>
+      <ul>
+        <li>Xếp hàng và giữ lối đi thông thoáng.</li>
+        <li>Xem giá và hỏi trực tiếp gian hàng trước khi mua.</li>
+        <li>Bỏ rác đúng nơi quy định và giữ vệ sinh chung.</li>
+      </ul>
+    </section>
 
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved) state = JSON.parse(saved);
-  } catch {
-    $("status").textContent = "Không đọc được sổ quỹ đã lưu trên trình duyệt.";
-  }
+    <section id="gian-hang" class="panel" data-page hidden>
+      <a class="back" href="#trang-chu">Về trang chủ</a>
+      <h2 tabindex="-1">Khám phá gian hàng</h2>
 
-  function save(next, message) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
-    } catch {
-      $("status").textContent = "Không lưu được. Kiểm tra bộ nhớ trình duyệt.";
-      return false;
+      <div class="filters" role="group" aria-label="Lọc gian hàng">
+        <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
+        <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
+      </div>
+
+      <div id="shop-list" class="grid"></div>
+    </section>
+
+    <section id="chi-tiet" class="panel" data-page hidden>
+      <a class="back" href="#gian-hang">Về danh sách gian hàng</a>
+      <h2 id="shop-title" tabindex="-1"></h2>
+      <p id="shop-category"></p>
+      <div id="product-list" class="grid products"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">THPT Bùi Hữu Nghĩa · Ảnh, giá và số lượng minh họa</footer>
+
+  <script>
+    // Sửa tên gian hàng, mặt hàng, giá và số lượng ở đây.
+    // Mỗi mặt hàng gồm: tên, giá, số lượng còn, đơn vị, số thứ tự ảnh.
+    const shops = [
+      {
+        id: "11a3", name: "11A3", type: "class",
+        category: "Nước giải khát", icon: "🍋",
+        products: [
+          ["Nước chanh", 15000, 24, "ly", 1],
+          ["Trà đào", 20000, 12, "ly", 2],
+          ["Trà tắc", 12000, 0, "ly", 3]
+        ]
+      },
+      {
+        id: "11a4", name: "11A4", type: "class",
+        category: "Đồ ăn vặt", icon: "🍢",
+        products: [
+          ["Bánh tráng trộn", 18000, 16, "phần", 4],
+          ["Cá viên chiên", 15000, 20, "xiên", 5]
+        ]
+      },
+      {
+        id: "12a1", name: "12A1", type: "class",
+        category: "Bánh và mứt Tết", icon: "🌿",
+        products: [
+          ["Bánh chưng", 35000, 8, "bánh", 6],
+          ["Mứt dừa", 25000, 14, "gói", 7]
+        ]
+      },
+      {
+        id: "van-nghe", name: "CLB Văn nghệ", type: "club",
+        category: "Đồ handmade", icon: "🌼",
+        products: [
+          ["Móc khóa hoa len", 25000, 10, "cái", 8],
+          ["Thiệp Tết thủ công", 15000, 18, "tấm", 9]
+        ]
+      }
+    ];
+
+    const pages = document.querySelectorAll("[data-page]");
+    const filters = document.querySelectorAll("[data-filter]");
+    const shopList = document.getElementById("shop-list");
+    const productList = document.getElementById("product-list");
+    const money = new Intl.NumberFormat("vi-VN");
+
+    function renderShops(filter) {
+      shopList.innerHTML = shops
+        .filter(shop => filter === "all" || shop.type === filter)
+        .map(shop => `
+          <a class="card" href="#gian-hang/${shop.id}">
+            <img src="assets/mon-${shop.products[0][4]}.webp" alt="">
+            <div class="card-copy">
+              <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
+              <p>${shop.category}</p>
+            </div>
+          </a>
+        `).join("");
     }
-    state = next;
-    render();
-    $("status").textContent = message;
-    return true;
-  }
 
-  function updateEntries(entries, message) {
-    const shops = state.shops.slice();
-    shops[state.selected] = { ...shops[state.selected], entries };
-    return save({ ...state, shops }, message);
-  }
+    function renderProducts(shop) {
+      document.getElementById("shop-title").textContent = shop.name;
+      document.getElementById("shop-category").textContent = shop.category;
 
-  function render() {
-    $("shop").replaceChildren();
-    state.shops.forEach((shop, index) => {
-      $("shop").add(new Option(shop.name, String(index)));
-    });
-    $("shop").value = String(state.selected);
-
-    const { entries } = state.shops[state.selected];
-    const totals = { sale: 0, expense: 0, capital: 0, cash: 0, bank: 0 };
-    for (const entry of entries) {
-      totals[entry.type] += entry.amount;
-      totals[entry.method] += entry.type === "expense" ? -entry.amount : entry.amount;
+      productList.innerHTML = shop.products
+        .map(([name, price, stock, unit, image]) => `
+          <article class="product">
+            <img src="assets/mon-${image}.webp" alt="${name}">
+            <div class="card-copy">
+              <h3>${name}</h3>
+              <div class="price">${money.format(price)} đ</div>
+              <span class="stock ${stock === 0 ? "sold" : ""}">
+                ${stock === 0 ? "Hết hàng" : `Còn ${stock} ${unit}`}
+              </span>
+            </div>
+          </article>
+        `).join("");
     }
 
-    const figures = {
-      capital: totals.capital,
-      revenue: totals.sale,
-      expense: totals.expense,
-      profit: totals.sale - totals.expense,
-      cash: totals.cash,
-      bank: totals.bank,
-      balance: totals.cash + totals.bank
-    };
+    function showPage(moveFocus = false) {
+      const [route, id] = location.hash.slice(1).split("/");
+      const shop = shops.find(item => item.id === id);
+      let pageId = "trang-chu";
 
-    for (const [id, amount] of Object.entries(figures)) {
-      $(id).textContent = money(amount);
-      $(id).classList.toggle("loss", amount < 0);
-    }
-
-    $("rows").replaceChildren();
-    $("empty").hidden = entries.length > 0;
-    $("history").hidden = entries.length === 0;
-
-    for (let index = entries.length - 1; index >= 0; index--) {
-      const entry = entries[index];
-      const row = $("rows").insertRow();
-      const description = entry.type === "sale"
-        ? `${entry.description} · ${entry.quantity} × ${money(entry.price)}`
-        : entry.description;
-
-      for (const value of [
-        new Date(entry.time).toLocaleString("vi-VN"),
-        typeNames[entry.type],
-        description,
-        methodNames[entry.method],
-        `${entry.type === "expense" ? "−" : "+"}${money(entry.amount)}`
-      ]) {
-        row.insertCell().textContent = value;
+      if (route === "gian-hang" && shop) {
+        renderProducts(shop);
+        pageId = "chi-tiet";
+      } else if (["gian-hang", "gioi-thieu", "quy-dinh"].includes(route)) {
+        pageId = route;
       }
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "delete";
-      button.textContent = "Xóa";
-      button.setAttribute("aria-label", `Xóa giao dịch ${entry.description}`);
+      pages.forEach(page => { page.hidden = page.id !== pageId; });
+
+      if (moveFocus) {
+        window.scrollTo(0, 0);
+        document.getElementById(pageId)
+          .querySelector("[tabindex='-1']")
+          .focus({ preventScroll: true });
+      }
+    }
+
+    filters.forEach(button => {
       button.addEventListener("click", () => {
-        if (confirm(`Xóa giao dịch “${entry.description}”?`)) {
-          updateEntries(entries.filter((_, i) => i !== index), "Đã xóa giao dịch.");
-        }
+        filters.forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        renderShops(button.dataset.filter);
       });
-      row.insertCell().append(button);
-    }
-  }
+    });
 
-  function updateFields() {
-    const isSale = $("type").value === "sale";
-    $("quantity-label").hidden = !isSale;
-    $("quantity-label").style.display = isSale ? "" : "none";
-    $("quantity").disabled = !isSale;
-    $("price-label").textContent = isSale ? "Đơn giá (đ)" : "Số tiền (đ)";
-    $("description").placeholder = {
-      sale: "Ví dụ Nước chanh",
-      expense: "Ví dụ Mua nguyên liệu",
-      capital: "Ví dụ Vốn ban đầu của lớp"
-    }[$("type").value];
-  }
-
-  $("shop").addEventListener("change", () => {
-    if (save({ ...state, selected: Number($("shop").value) }, "")) {
-      $("entry-form").reset();
-      updateFields();
-    } else {
-      $("shop").value = String(state.selected);
-    }
-  });
-
-  $("shop-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = $("shop-name").value.trim();
-    if (!name) {
-      $("status").textContent = "Nhập tên lớp hoặc CLB để thêm gian hàng.";
-      $("shop-name").focus();
-      return;
-    }
-    const existing = state.shops.findIndex(
-      (shop) => shop.name.toLocaleLowerCase("vi-VN") === name.toLocaleLowerCase("vi-VN")
-    );
-    const shops = existing >= 0 ? state.shops : [...state.shops, { name, entries: [] }];
-    const selected = existing >= 0 ? existing : shops.length - 1;
-    const message = existing >= 0 ? "Đã mở gian hàng có sẵn." : "Đã thêm gian hàng.";
-
-    if (save({ shops, selected }, message)) {
-      $("shop-name").value = "";
-      $("entry-form").reset();
-      updateFields();
-    }
-  });
-
-  $("type").addEventListener("change", updateFields);
-
-  $("entry-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const type = $("type").value;
-    const description = $("description").value.trim();
-    if (!description) {
-      $("status").textContent = "Nhập nội dung giao dịch.";
-      $("description").focus();
-      return;
-    }
-
-    const price = $("price").valueAsNumber;
-    const quantity = type === "sale" ? $("quantity").valueAsNumber : 1;
-    const entry = {
-      type, description, price, quantity,
-      method: $("method").value,
-      amount: price * quantity,
-      time: Date.now()
-    };
-    const entries = state.shops[state.selected].entries;
-
-    if (updateEntries([...entries, entry], "Đã lưu giao dịch.")) {
-      $("description").value = "";
-      $("price").value = "";
-      $("quantity").value = "1";
-      $("description").focus();
-    }
-  });
-
-  render();
-  updateFields();
-</script>
+    renderShops("all");
+    showPage();
+    window.addEventListener("hashchange", () => showPage(true));
+  </script>
 </body>
 </html>
