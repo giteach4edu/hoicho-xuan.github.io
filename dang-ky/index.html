@@ -37,41 +37,31 @@
       justify-content: space-between;
       gap: 8px 20px;
       margin: 10px 0 20px;
-      padding: 13px clamp(14px, 3vw, 26px);
+      padding: 12px clamp(14px, 3vw, 26px);
       border: 2px solid white;
       border-radius: 32px;
       background: var(--cream);
     }
 
     nav a { color: var(--red); font-weight: 700; }
-    .brand { text-decoration: none; font-weight: 800; }
+    .brand { text-decoration: none; }
 
     .hero {
-      position: relative;
-      isolation: isolate;
       display: grid;
       place-items: center;
-      min-height: 420px;
+      min-height: 410px;
       padding: clamp(14px, 4vw, 36px);
-      overflow: hidden;
       border: 2px solid white;
       border-radius: 28px;
-      background: #f7d8d2;
-    }
-
-    .hero::before {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
       background:
         linear-gradient(#ffe2dfb0, #ffe2dfb0),
-        url("../assets/anhnenxuan.png") center 57% / cover;
-      content: "";
+        url("../assets/anhnenxuan.png") center 57% / cover,
+        #f7d8d2;
     }
 
     .card {
-      width: min(100%, 520px);
-      padding: clamp(18px, 4.5vw, 34px);
+      width: min(100%, 500px);
+      padding: clamp(18px, 4vw, 32px);
       border: 1px solid white;
       border-radius: 24px;
       background: var(--cream);
@@ -80,12 +70,19 @@
     }
 
     .school { margin: 0 0 6px; color: var(--green); font-weight: 800; }
-    h1 { margin: 0 0 12px; color: var(--red); font-size: clamp(1.65rem, 5vw, 2.3rem); line-height: 1.2; }
-    .status { margin: 12px 0 5px; font-weight: 800; }
-    .schedule { margin: 0; font-size: .925rem; }
-    .schedule p { margin: 3px 0; }
 
-    .actions { display: grid; gap: 10px; margin-top: 18px; }
+    h1 {
+      margin: 0 0 12px;
+      color: var(--red);
+      font-size: clamp(1.65rem, 5vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    .status { margin: 12px 0 6px; font-weight: 800; }
+    .schedule { font-size: .925rem; }
+    .schedule p { margin: 4px 0; }
+
+    .rules { margin-top: 18px; }
 
     .button {
       display: block;
@@ -98,11 +95,25 @@
       font: inherit;
       font-weight: 800;
       text-align: center;
-      text-decoration: none;
       cursor: pointer;
     }
 
-    .button-outline { background: transparent; color: var(--red); }
+    .rules summary {
+      background: transparent;
+      color: var(--red);
+    }
+
+    .rules ul {
+      margin: 10px 0 0;
+      padding: 14px 16px 14px 34px;
+      border: 1px solid #f0cec4;
+      border-radius: 16px;
+      background: white;
+      text-align: left;
+    }
+
+    .rules li + li { margin-top: 8px; }
+    #open-form { margin-top: 10px; }
 
     .button:disabled {
       border-color: #e5d9d5;
@@ -111,19 +122,15 @@
       cursor: not-allowed;
     }
 
-    .rules {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border: 1px solid #f0cec4;
-      border-radius: 16px;
-      background: white;
-      text-align: left;
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
     }
 
-    .rules h2 { margin: 0 0 8px; color: var(--red); font-size: 1.15rem; }
-    .rules ul { margin: 0; padding-inline-start: 20px; }
-    .rules li + li { margin-top: 8px; }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    @media (max-width: 420px) {
+      nav { justify-content: center; }
+      .hero { min-height: 0; border-radius: 22px; }
+    }
   </style>
 </head>
 
@@ -144,41 +151,35 @@
         <p id="status" class="status" role="status">
           🔒 Đang cập nhật lịch đăng ký
         </p>
+
         <div id="schedule" class="schedule" hidden>
-          <p>Mở đăng ký <time id="opens-label"></time></p>
-          <p>Đóng đăng ký <time id="closes-label"></time></p>
+          <p>Mở đăng ký từ <time id="opens-label"></time></p>
+          <p>Đóng đăng ký lúc <time id="closes-label"></time></p>
           <p>Giờ Việt Nam</p>
         </div>
 
-        <div class="actions">
-          <button id="rules-button" class="button button-outline" type="button"
-                  aria-controls="rules" aria-expanded="false">
-            Đọc quy định chung
-          </button>
+        <details class="rules">
+          <summary class="button">Đọc quy định chung</summary>
+          <ul>
+            <li>Mỗi gian hàng cử một bạn đại diện điền biểu mẫu sau khi thống nhất nội dung với giáo viên phụ trách.</li>
+            <li>Ghi rõ tên mặt hàng, giá dự kiến và số lượng chuẩn bị. Thông tin nào chưa thống nhất thì ghi “Chưa chốt”.</li>
+            <li>Gian hàng bán đồ ăn, thức uống cần giữ vệ sinh và thông báo cho khách nếu món có thành phần dễ gây dị ứng.</li>
+            <li>Tên gian hàng, ảnh và thông tin sản phẩm có thể được giới thiệu trên website thử nghiệm. Thông tin liên hệ chỉ dùng để trao đổi về việc đăng ký.</li>
+          </ul>
+        </details>
 
-          <section id="rules" class="rules" aria-labelledby="rules-title" hidden>
-            <h2 id="rules-title">Quy định đăng ký</h2>
-            <ul>
-              <li>Mỗi gian hàng cử một bạn đại diện điền biểu mẫu sau khi thống nhất nội dung với giáo viên phụ trách.</li>
-              <li>Ghi rõ tên mặt hàng, giá dự kiến và số lượng chuẩn bị. Thông tin nào chưa thống nhất thì ghi “Chưa chốt”.</li>
-              <li>Gian hàng bán đồ ăn, thức uống cần giữ vệ sinh và thông báo cho khách nếu món có thành phần dễ gây dị ứng.</li>
-              <li>Tên gian hàng, ảnh và thông tin sản phẩm có thể được giới thiệu trên website thử nghiệm. Thông tin liên hệ chỉ dùng để trao đổi về việc đăng ký.</li>
-            </ul>
-          </section>
-
-          <button id="open-form" class="button" type="button" disabled>
-            Đăng ký gian hàng
-          </button>
-        </div>
+        <button id="open-form" class="button" type="button" disabled>
+          Đăng ký gian hàng
+        </button>
       </div>
     </section>
   </main>
 
   <script>
-    // ĐIỀN 3 DÒNG NÀY.
-    // Ngày giờ theo dạng YYYY-MM-DDTHH:mm:ss+07:00.
+    const formUrl = "https://forms.gle/1kU99qHRvQzwQD3N8";
+
+    // Điền ngày giờ mở và đóng theo giờ Việt Nam.
     // Ví dụ định dạng: "2026-12-05T07:00:00+07:00".
-    const formUrl = "";
     const opensAt = "";
     const closesAt = "";
 
@@ -187,44 +188,39 @@
     const hasSchedule =
       Number.isFinite(opens) && Number.isFinite(closes) && opens < closes;
 
-    const hasForm = /^https:\/\/(?:forms\.gle\/|docs\.google\.com\/forms\/)\S+$/
-      .test(formUrl);
-
     const status = document.getElementById("status");
-    const schedule = document.getElementById("schedule");
-    const rules = document.getElementById("rules");
-    const rulesButton = document.getElementById("rules-button");
     const formButton = document.getElementById("open-form");
 
-    const timeFormat = new Intl.DateTimeFormat("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      dateStyle: "short",
-      timeStyle: "short"
-    });
-
     if (hasSchedule) {
+      const format = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        dateStyle: "short",
+        timeStyle: "short"
+      });
+
       const opensLabel = document.getElementById("opens-label");
       const closesLabel = document.getElementById("closes-label");
-      opensLabel.dateTime = new Date(opens).toISOString();
-      closesLabel.dateTime = new Date(closes).toISOString();
-      opensLabel.textContent = timeFormat.format(opens);
-      closesLabel.textContent = timeFormat.format(closes);
-      schedule.hidden = false;
+
+      opensLabel.dateTime = opensAt;
+      opensLabel.textContent = format.format(opens);
+      closesLabel.dateTime = closesAt;
+      closesLabel.textContent = format.format(closes);
+
+      document.getElementById("schedule").hidden = false;
     }
 
     function registrationState(now) {
-      if (!hasSchedule) return "schedule";
+      if (!hasSchedule) return "pending";
       if (now < opens) return "early";
       if (now >= closes) return "closed";
-      return hasForm ? "open" : "form";
+      return "open";
     }
 
     const messages = {
-      schedule: "🔒 Đang cập nhật lịch đăng ký",
+      pending: "🔒 Đang cập nhật lịch đăng ký",
       early: "🔒 Chưa đến thời gian đăng ký",
-      closed: "🔒 Đã hết thời gian đăng ký",
-      form: "🔒 Đang cập nhật biểu mẫu đăng ký",
-      open: "Bạn đã đọc quy định chung chưa?"
+      open: "Bạn đã đọc quy định chung chưa?",
+      closed: "🔒 Đã hết thời gian đăng ký"
     };
 
     function updateRegistration() {
@@ -235,19 +231,12 @@
       if (status.textContent.trim() !== messages[state]) {
         status.textContent = messages[state];
       }
+
       formButton.disabled = !canOpen;
       if (formButton.textContent.trim() !== label) {
         formButton.textContent = label;
       }
     }
-
-    rulesButton.addEventListener("click", () => {
-      rules.hidden = !rules.hidden;
-      rulesButton.setAttribute("aria-expanded", String(!rules.hidden));
-      rulesButton.textContent = rules.hidden
-        ? "Đọc quy định chung"
-        : "Thu gọn quy định";
-    });
 
     formButton.addEventListener("click", () => {
       if (registrationState(Date.now()) === "open") {
