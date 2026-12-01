@@ -30,7 +30,7 @@
     }
 
     .wrap {
-      width: min(1200px, calc(100% - 32px));
+      width: min(900px, calc(100% - 16px));
       margin-inline: auto;
     }
 
@@ -42,8 +42,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px 24px;
-      margin: 16px 0 24px;
-      padding: 10px clamp(14px, 3vw, 30px);
+      margin: 6px 0 22px;
+      padding: 12px clamp(14px, 3vw, 26px);
       border: 2px solid white;
       border-radius: 32px;
       background: var(--cream);
@@ -66,15 +66,16 @@
       display: grid;
       grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
       overflow: hidden;
-      border: 3px solid white;
-      border-radius: 32px;
+      border: 2px solid white;
+      border-radius: 28px;
       background: linear-gradient(125deg, #fff9f1, #ffdcdc);
       box-shadow: 0 12px 32px #9d232219;
     }
 
     .hero-copy {
       align-self: center;
-      padding: clamp(22px, 4vw, 56px);
+      padding: clamp(16px, 4vw, 42px);
+      padding-right: 14px;
     }
 
     .school { margin: 0 0 10px; color: var(--green); font-weight: 800; }
@@ -83,7 +84,8 @@
 
     h1 {
       margin: 10px 0 22px;
-      font-size: clamp(2.1rem, 4.8vw, 4.6rem);
+      font-size: clamp(1.65rem, 4.9vw, 2.7rem);
+      line-height: 1.12;
       font-weight: 800;
     }
 
@@ -94,14 +96,12 @@
     .hero-img {
       display: block;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      height: auto;
+      align-self: stretch;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       object-position: center;
     }
-
-    .image-note { padding: 22px; align-self: center; }
 
     .cta {
       display: inline-block;
@@ -178,15 +178,15 @@
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     footer { padding-block: 20px; font-size: .9rem; }
 
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; }
+    @media (max-width: 580px) {
+      nav { justify-content: center; margin-bottom: 14px; }
+      .hero { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
       .hero-copy { padding: 24px 16px; text-align: center; }
       .hero-img { height: auto; aspect-ratio: 5 / 4; }
-      h1 { font-size: clamp(2.1rem, 8vw, 4.3rem); }
+      h1 { font-size: clamp(1.85rem, 7vw, 2.7rem); }
     }
 
     @media (max-width: 480px) {
-      nav { justify-content: center; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .products { grid-template-columns: 1fr; }
     }
@@ -216,9 +216,9 @@
         <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
       </div>
 
-    <img class="hero-img"
-     src="./assets/anhnenxuan.png"
-     alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
+      <img class="hero-img"
+           src="./assets/anhnenxuan.png"
+           alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
     </section>
 
     <section id="gioi-thieu" class="panel" data-page hidden>
@@ -265,10 +265,6 @@
   <footer class="wrap">THPT Bùi Hữu Nghĩa · Ảnh, giá và số lượng minh họa</footer>
 
   <script>
-    }, { once: true });
-
-    heroImage.src = "./assets/anhnenxuan.png";
-
     // Mỗi mặt hàng gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
     const shops = [
       {
