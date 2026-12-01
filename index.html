@@ -1,782 +1,316 @@
-
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mở khóa kho dụng cụ hoàng gia</title>
-
-<style>
-:root {
-  --wine:#751d29;
-  --red:#b93437;
-  --gold:#e6b955;
-  --ink:#472a2d;
-  --paper:#fff3d9;
-  --blue:#1b597d;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  font-family:system-ui,'Segoe UI',Arial,sans-serif;
-  color:var(--ink);
-  background:radial-gradient(circle at 50% 15%,#fff0bd,#d2a665 80%);
-  min-height:100vh;
-}
-
-button { font:inherit;cursor:pointer; }
-button:disabled { opacity:.5;cursor:not-allowed; }
-
-.app {
-  max-width:1180px;
-  margin:0 auto;
-  padding:18px 18px 28px;
-}
-
-.heading {
-  background:linear-gradient(#ae3034,#761c29);
-  border:5px solid #f2c46a;
-  border-radius:24px;
-  color:#fff8de;
-  text-align:center;
-  box-shadow:0 8px 0 #713c28,0 12px 30px #52271333;
-  padding:10px 12px;
-}
-
-.heading h1 {
-  font-size:clamp(23px,3.3vw,42px);
-  margin:3px;
-}
-
-.heading small {
-  font-weight:700;
-  letter-spacing:.12em;
-}
-
-.toolbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:14px 0;
-  flex-wrap:wrap;
-}
-
-.toolbar .pill {
-  padding:7px 15px;
-  border-radius:30px;
-  background:#fff5df;
-  border:2px solid #d7a255;
-  font-weight:700;
-}
-
-.toolbtn {
-  background:#fff5df;
-  border:2px solid #aa7143;
-  border-radius:12px;
-  padding:7px 12px;
-  color:#6b2930;
-  font-weight:700;
-}
-
-.stage {
-  min-height:470px;
-  background:linear-gradient(#fff6e4,#f8e2b4);
-  border:5px double #c89547;
-  border-radius:24px;
-  padding:28px;
-  box-shadow:0 14px 35px #643b2040;
-  position:relative;
-  overflow:hidden;
-}
-
-.stage:before,.stage:after {
-  content:'✦';
-  position:absolute;
-  color:#d9a64b;
-  font-size:42px;
-  opacity:.38;
-}
-
-.stage:before { top:10px;left:18px; }
-.stage:after { right:18px;bottom:10px; }
-
-.screen {
-  display:none;
-  position:relative;
-  z-index:1;
-  animation:fadeIn .38s ease;
-}
-
-.screen.active { display:block; }
-
-@keyframes fadeIn {
-  from { opacity:0;transform:translateY(8px); }
-  to { opacity:1;transform:translateY(0); }
-}
-
-.center { text-align:center; }
-
-.hero {
-  font-size:clamp(66px,10vw,110px);
-  line-height:1.25;
-}
-
-.ribbon {
-  font-size:clamp(22px,3vw,34px);
-  font-weight:900;
-  color:#812832;
-  margin:12px 0;
-}
-
-.story {
-  font-size:clamp(18px,2.1vw,25px);
-  line-height:1.6;
-  max-width:820px;
-  margin:15px auto 28px;
-}
-
-.primary {
-  color:#fff9e6;
-  background:linear-gradient(#bd3e40,#7e1e2b);
-  padding:13px 28px;
-  border:3px solid #efbf62;
-  border-radius:14px;
-  font-weight:900;
-  box-shadow:0 5px #6d3027;
-}
-
-.primary:hover { filter:brightness(1.07); }
-
-.secondary {
-  background:#fff5dd;
-  color:#78332b;
-  border:2px solid #d8a454;
-  padding:10px 16px;
-  border-radius:12px;
-  font-weight:800;
-}
-
-.teams {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-}
-
-.team {
-  border:2px solid #d5ab65;
-  border-radius:14px;
-  background:#fffaf0;
-  text-align:center;
-  padding:12px 8px;
-}
-
-.team strong { display:block;font-size:22px; }
-.team b { font-size:26px;color:#9e2a32; }
-
-.team button {
-  padding:7px 13px;
-  margin:3px;
-  background:#fce5ad;
-  border:1px solid #bb8a45;
-  border-radius:10px;
-  font-weight:900;
-}
-
-.team button.selected {
-  background:#448e70;
-  color:white;
-  border-color:#267658;
-}
-
-.door {
-  margin:30px auto 18px;
-  width:min(450px,90%);
-  min-height:220px;
-  border:12px ridge #b1793d;
-  border-radius:180px 180px 12px 12px;
-  background:repeating-linear-gradient(
-    90deg,#9b552f 0 45px,#b36c38 45px 49px
-  );
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:14px;
-  box-shadow:inset 0 0 30px #512a30aa;
-}
-
-.locks { display:flex;gap:14px; }
-
-.lock {
-  font-size:48px;
-  filter:drop-shadow(0 4px 1px #542b25);
-  transition:transform .2s;
-}
-
-.lock.open {
-  transform:translateY(-8px);
-  filter:drop-shadow(0 0 9px #ffe275);
-}
-
-.question-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.question-title {
-  font-size:clamp(23px,3vw,36px);
-  color:#86262f;
-  margin:18px 0 22px;
-}
-
-.answers {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
-.answer {
-  background:#fffaf0;
-  border:3px solid #e0b36b;
-  border-radius:18px;
-  color:#472a2d;
-  text-align:left;
-  padding:20px;
-  font-weight:750;
-  font-size:clamp(17px,2vw,24px);
-  min-height:90px;
-}
-
-.answer span {
-  display:inline-grid;
-  place-items:center;
-  width:37px;
-  height:37px;
-  border-radius:10px;
-  background:#8b2630;
-  color:white;
-  margin-right:12px;
-}
-
-.answer.correct {
-  border-color:#3e9869;
-  background:#ddf7e7;
-}
-
-.answer.wrong {
-  border-color:#bb4242;
-  background:#ffe4e1;
-}
-
-.answer:hover:not(:disabled) { background:#f9e0ad; }
-
-.timer {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:#801f2e;
-  color:white;
-  border-radius:50%;
-  border:4px solid #eac477;
-  width:68px;
-  height:68px;
-  font-size:26px;
-  font-weight:900;
-}
-
-.feedback {
-  margin:14px 0;
-  background:#fff7e7;
-  border:2px dashed #c7954f;
-  border-radius:14px;
-  padding:12px 16px;
-  font-size:18px;
-}
-
-.controls {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  justify-content:flex-end;
-  margin-top:18px;
-  flex-wrap:wrap;
-}
-
-.summary { font-size:20px;line-height:1.65; }
-
-.tools {
-  display:flex;
-  justify-content:center;
-  gap:28px;
-  font-size:64px;
-  flex-wrap:wrap;
-}
-
-.muted { color:#6c5552; }
-
-.note {
-  font-size:15px;
-  padding:12px 4px;
-  text-align:center;
-  color:#624835;
-}
-
-.tasks {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-  margin:20px auto;
-  max-width:740px;
-}
-
-.task {
-  border:2px solid #daa760;
-  border-radius:14px;
-  background:#fffaf1;
-  padding:18px;
-  text-align:center;
-  font-weight:800;
-  font-size:19px;
-}
-
-.notice {
-  background:#fff7df;
-  border:2px solid #daa760;
-  padding:16px;
-  border-radius:14px;
-}
-
-.hide { display:none!important; }
-
-@media(max-width:720px) {
-  .app { padding:9px; }
-  .stage { padding:16px;min-height:380px; }
-  .answers,.tasks { grid-template-columns:1fr; }
-  .teams { grid-template-columns:repeat(2,1fr); }
-  .answer { min-height:65px;padding:12px; }
-  .story { font-size:18px; }
-  .heading h1 { font-size:25px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .screen { animation:none; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ví quỹ Hội chợ Xuân</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f4ee;
+      color: #23332c;
+      font: 16px system-ui, sans-serif;
+    }
+    main { max-width: 980px; margin: auto; padding: 24px 16px; }
+    h1 { margin: 0 0 8px; }
+    h2 { font-size: 1.15rem; }
+    section {
+      background: white;
+      border: 1px solid #e5e5dc;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: 12px;
+    }
+    label { display: grid; gap: 6px; }
+    input, select, button { font: inherit; padding: 10px; border-radius: 8px; }
+    input, select { width: 100%; border: 1px solid #b8c5bd; background: white; }
+    button { background: #146344; color: white; border: 0; cursor: pointer; }
+    form > button { margin-top: 12px; }
+    .metric { background: #edf5ef; padding: 12px; border-radius: 10px; }
+    .metric strong { display: block; margin-top: 4px; font-size: 1.2rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 9px; }
+    td:last-child { white-space: nowrap; }
+    .delete { background: #9c3333; }
+    #status { min-height: 1.5em; }
+    .loss { color: #a22b2b; }
+  </style>
 </head>
-
 <body>
-<main class="app">
+<main>
+  <h1>Ví quỹ Hội chợ Xuân</h1>
+  <p>Ghi vốn, bán hàng và theo dõi quỹ của lớp hoặc câu lạc bộ.</p>
 
-<header class="heading">
-  <small>🔱 BÍ ẨN HAI VIÊN HẠT HOÀNG GIA</small>
-  <h1>🔐 MỞ KHÓA KHO DỤNG CỤ HOÀNG GIA</h1>
-</header>
-
-<div class="toolbar">
-  <span class="pill">KHTN 8 · Bài 14 · HĐ3</span>
-  <div>
-    <button class="toolbtn" id="fullscreen">⛶ Toàn màn hình</button>
-    <button class="toolbtn" id="restart">↻ Chơi lại</button>
-  </div>
-</div>
-
-<section class="stage">
-
-  <!-- MÀN HÌNH 1: MẬT LỆNH -->
-  <div class="screen active center" id="intro">
-    <div class="hero">👑 📜 🏰</div>
-    <div class="ribbon">MẬT LỆNH HOÀNG GIA</div>
-
-    <p class="story">
-      Các biệt đội đã nhớ được kiến thức về khối lượng riêng.
-      Nhưng <b>kho dụng cụ hoàng gia đang bị khóa!</b>
-      Hãy vượt qua <b>4 thử thách</b> để chuẩn bị kiểm định
-      những viên hạt bí ẩn.
-    </p>
-
-    <button class="primary" data-go="door">
-      NHẬN MẬT LỆNH ➜
-    </button>
-  </div>
-
-  <!-- MÀN HÌNH 2: KHO DỤNG CỤ -->
-  <div class="screen center" id="door">
-    <div class="ribbon">BỐN Ổ KHÓA KHOA HỌC</div>
-
-    <div class="door">
-      <div class="locks" id="locks1">
-        <span class="lock">🔒</span>
-        <span class="lock">🔒</span>
-        <span class="lock">🔒</span>
-        <span class="lock">🔒</span>
+  <section aria-labelledby="shop-title">
+    <h2 id="shop-title">Gian hàng</h2>
+    <form id="shop-form">
+      <div class="grid">
+        <label>Đang xem
+          <select id="shop"></select>
+        </label>
+        <label>Tên lớp hoặc CLB mới
+          <input id="shop-name" maxlength="60" placeholder="Ví dụ 11A3">
+        </label>
       </div>
+      <button type="submit">Thêm gian hàng</button>
+    </form>
+  </section>
 
-      <div style="font-size:30px;color:#ffebc4;font-weight:900">
-        KHO DỤNG CỤ
+  <section aria-labelledby="report-title">
+    <h2 id="report-title">Tổng kết quỹ</h2>
+    <div class="grid">
+      <div class="metric">Vốn đã góp<strong id="capital"></strong></div>
+      <div class="metric">Doanh thu<strong id="revenue"></strong></div>
+      <div class="metric">Chi phí<strong id="expense"></strong></div>
+      <div class="metric">Lãi/Lỗ<strong id="profit"></strong></div>
+      <div class="metric">Tiền mặt còn lại<strong id="cash"></strong></div>
+      <div class="metric">Quỹ qua chuyển khoản<strong id="bank"></strong></div>
+      <div class="metric">Tổng quỹ còn lại<strong id="balance"></strong></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="entry-title">
+    <h2 id="entry-title">Ghi giao dịch</h2>
+    <form id="entry-form">
+      <div class="grid">
+        <label>Loại giao dịch
+          <select id="type">
+            <option value="sale">Bán hàng</option>
+            <option value="expense">Chi phí</option>
+            <option value="capital">Góp vốn</option>
+          </select>
+        </label>
+        <label>Nội dung
+          <input id="description" required maxlength="100"
+                 placeholder="Ví dụ Nước chanh">
+        </label>
+        <label id="quantity-label">Số lượng
+          <input id="quantity" type="number" min="1" max="99999" step="1"
+                 value="1" required>
+        </label>
+        <label><span id="price-label">Đơn giá (đ)</span>
+          <input id="price" type="number" min="1" max="1000000000"
+                 step="1" required>
+        </label>
+        <label>Hình thức
+          <select id="method">
+            <option value="cash">Tiền mặt</option>
+            <option value="bank">Chuyển khoản</option>
+          </select>
+        </label>
       </div>
+      <button type="submit">Lưu giao dịch</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section aria-labelledby="history-title">
+    <h2 id="history-title">Lịch sử giao dịch</h2>
+    <p id="empty">Gian hàng chưa có giao dịch.</p>
+    <div class="table-wrap" id="history">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời gian</th><th>Loại</th><th>Nội dung</th>
+            <th>Hình thức</th><th>Số tiền</th><th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
-
-    <p class="story">
-      4 biệt đội A, B, C, D cùng trả lời.
-      Mỗi câu có <b>10 giây</b> thảo luận;
-      đội trả lời đúng được <b>10 điểm</b>.
-      Giáo viên đánh dấu đội trả lời đúng
-      sau khi công bố đáp án.
-    </p>
-
-    <button class="primary" id="start">
-      BẮT ĐẦU THỬ THÁCH ➜
-    </button>
-  </div>
-
-  <!-- MÀN HÌNH 3: CÂU HỎI -->
-  <div class="screen" id="quiz">
-    <div class="question-head">
-      <span class="pill" id="progress">THỬ THÁCH 1/4</span>
-      <span class="timer" id="timer">10</span>
-      <button class="secondary" id="timerToggle">
-        ⏸ Tạm dừng
-      </button>
-    </div>
-
-    <h2 class="question-title" id="question"></h2>
-    <div class="answers" id="answers"></div>
-    <div id="feedback" class="feedback hide"></div>
-
-    <div class="controls">
-      <button class="secondary" id="reveal">
-        CÔNG BỐ ĐÁP ÁN
-      </button>
-      <button class="primary" id="toScore" disabled>
-        CHẤM ĐIỂM CÁC ĐỘI ➜
-      </button>
-    </div>
-  </div>
-
-  <!-- MÀN HÌNH 4: CHẤM ĐIỂM -->
-  <div class="screen" id="score">
-    <div class="ribbon center" id="scoreTitle">
-      CHẤM ĐIỂM
-    </div>
-
-    <p class="center">
-      Chọn các đội đã trả lời đúng câu vừa rồi.
-      Có thể chọn nhiều đội.
-    </p>
-
-    <div class="teams" id="teams"></div>
-
-    <div class="controls">
-      <button class="secondary" id="backQuiz">
-        ← XEM LẠI ĐÁP ÁN
-      </button>
-      <button class="primary" id="next">
-        HOÀN TẤT CÂU NÀY ➜
-      </button>
-    </div>
-  </div>
-
-  <!-- MÀN HÌNH 5: CHIẾN THẮNG -->
-  <div class="screen center" id="opened">
-    <div class="hero">🎊 🔓 🎊</div>
-    <div class="ribbon">KHO DỤNG CỤ ĐÃ ĐƯỢC MỞ!</div>
-
-    <div class="tools"
-         aria-label="Cân điện tử, ống đong, nước và sợi chỉ">
-      <span>⚖️</span>
-      <span>🧪</span>
-      <span>💧</span>
-      <span>🧵</span>
-    </div>
-
-    <p class="summary">
-      Các biệt đội đã nhận diện được
-      <b>cân điện tử, ống đong, nước và sợi chỉ mảnh</b>.
-      Nhưng có dụng cụ thôi đã đủ để kiểm định chưa?
-    </p>
-
-    <div class="teams" id="finalScores"></div>
-    <br>
-
-    <button class="primary" data-go="discuss">
-      NHẬN MẬT LỆNH TIẾP THEO ➜
-    </button>
-  </div>
-
-  <!-- MÀN HÌNH 6: HỘI Ý BIỆT ĐỘI -->
-  <div class="screen center" id="discuss">
-    <div class="hero">📜 🤝</div>
-    <div class="ribbon">HỘI Ý BIỆT ĐỘI</div>
-
-    <p class="story">
-      Các em hãy sử dụng những dụng cụ vừa chọn để
-      <b>đề xuất trình tự xác định khối lượng riêng</b>
-      của viên hạt.
-    </p>
-
-    <div class="tasks">
-      <div class="task">
-        ① Mỗi thành viên ghi một ý tưởng
-      </div>
-      <div class="task">
-        ② Nhóm thống nhất phương án 3–4 bước
-      </div>
-    </div>
-
-    <div class="notice">
-      ✍️ Ghi vào
-      <b>Phần 3 – Hồ sơ kiểm định hoàng gia</b>
-      hoặc phiếu “Hội ý biệt đội”.
-      <br>
-      Chưa tiến hành đo và chưa kết luận
-      hai mẫu A–D nào phù hợp với đồng.
-    </div>
-  </div>
-
-</section>
-
-<div class="note">
-  Dùng trên máy chiếu và thẻ đáp án A/B/C/D.
-  Muốn học sinh tham gia trên điện thoại qua QR,
-  cần xây dựng phần đồng bộ câu trả lời
-  hoặc dùng nền tảng khảo sát riêng.
-</div>
-
+  </section>
 </main>
 
 <script>
-// ===== NGÂN HÀNG CÂU HỎI =====
-const questions = [
-  {
-    q:'Muốn xác định khối lượng của viên hạt, cần dùng dụng cụ nào?',
-    a:['Thước đo','Cân điện tử','Ống đong','Nhiệt kế'],
-    correct:1,
-    why:'Cân điện tử dùng để đo khối lượng m của viên hạt.'
-  },
-  {
-    q:'Muốn xác định thể tích viên hạt đặc, hình dạng bất kì, không thấm nước và chìm trong nước, cần dùng gì?',
-    a:['Ống đong và nước','Thước thẳng','Chỉ cân điện tử','Đồng hồ bấm giây'],
-    correct:0,
-    why:'Dùng ống đong và nước để xác định thể tích nhờ độ tăng mực nước.'
-  },
-  {
-    q:'Sợi chỉ mảnh giúp ích gì khi đo thể tích viên hạt?',
-    a:[
-      'Đo khối lượng',
-      'Làm viên hạt nhẹ hơn',
-      'Hạ viên hạt nhẹ nhàng vào nước',
-      'Làm nước dâng cao hơn'
-    ],
-    correct:2,
-    why:'Sợi chỉ giúp hạ viên hạt từ từ, hạn chế va đập và bắn nước.'
-  },
-  {
-    q:'Mực nước ban đầu 30 mL, sau khi nhúng ngập viên hạt là 42 mL. Thể tích viên hạt bằng bao nhiêu?',
-    a:['72 cm³','30 cm³','42 cm³','12 cm³'],
-    correct:3,
-    why:'V = 42 − 30 = 12 mL = 12 cm³.'
+  const $ = (id) => document.getElementById(id);
+  const storageKey = "vi-quy-hoi-cho-xuan-v1";
+  const typeNames = {
+    sale: "Bán hàng",
+    expense: "Chi phí",
+    capital: "Góp vốn"
+  };
+  const methodNames = { cash: "Tiền mặt", bank: "Chuyển khoản" };
+  const currency = new Intl.NumberFormat("vi-VN");
+  const money = (amount) => `${currency.format(amount)} đ`;
+
+  let state = {
+    selected: 0,
+    shops: [{ name: "Gian hàng mẫu", entries: [] }]
+  };
+
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) state = JSON.parse(saved);
+  } catch {
+    $("status").textContent = "Không đọc được sổ quỹ đã lưu trên trình duyệt.";
   }
-];
 
-// ===== TRẠNG THÁI TRÒ CHƠI =====
-const $ = id => document.getElementById(id);
+  function save(next, message) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      $("status").textContent = "Không lưu được. Kiểm tra bộ nhớ trình duyệt.";
+      return false;
+    }
+    state = next;
+    render();
+    $("status").textContent = message;
+    return true;
+  }
 
-let current = 0;
-let scores = [0,0,0,0];
-let awarded = [false,false,false,false];
-let revealed = false;
-let remaining = 10;
-let timerId = null;
-let running = false;
+  function updateEntries(entries, message) {
+    const shops = state.shops.slice();
+    shops[state.selected] = { ...shops[state.selected], entries };
+    return save({ ...state, shops }, message);
+  }
 
-// ===== CHUYỂN MÀN HÌNH =====
-function show(id) {
-  document.querySelectorAll('.screen').forEach(x =>
-    x.classList.toggle('active',x.id===id)
-  );
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+  function render() {
+    $("shop").replaceChildren();
+    state.shops.forEach((shop, index) => {
+      $("shop").add(new Option(shop.name, String(index)));
+    });
+    $("shop").value = String(state.selected);
 
-// ===== ĐỒNG HỒ =====
-function stopTimer() {
-  clearInterval(timerId);
-  timerId = null;
-  running = false;
-}
-
-function countdown() {
-  stopTimer();
-  running = true;
-  $('timerToggle').textContent = '⏸ Tạm dừng';
-
-  timerId = setInterval(() => {
-    remaining = Math.max(0,remaining-1);
-    $('timer').textContent = remaining;
-    if(remaining===0) stopTimer();
-  },1000);
-}
-
-// ===== HIỂN THỊ CÂU HỎI =====
-function renderQuestion() {
-  revealed = false;
-  remaining = 10;
-
-  $('timer').textContent = '10';
-  $('progress').textContent =
-    `THỬ THÁCH ${current+1}/4`;
-  $('question').textContent = questions[current].q;
-  $('answers').innerHTML = '';
-
-  questions[current].a.forEach((a,i) => {
-    let b = document.createElement('button');
-    b.className = 'answer';
-    b.innerHTML = `<span>${'ABCD'[i]}</span>`;
-    b.append(document.createTextNode(a));
-    b.disabled = true;
-    $('answers').append(b);
-  });
-
-  $('feedback').classList.add('hide');
-  $('toScore').disabled = true;
-  $('reveal').disabled = false;
-
-  show('quiz');
-  countdown();
-}
-
-// ===== CÔNG BỐ ĐÁP ÁN =====
-function reveal() {
-  if(revealed) return;
-
-  revealed = true;
-  stopTimer();
-
-  const q = questions[current];
-
-  [...$('answers').children].forEach((el,i) =>
-    el.classList.toggle('correct',i===q.correct)
-  );
-
-  $('feedback').textContent =
-    `Đáp án: ${'ABCD'[q.correct]}. ${q.why}`;
-
-  $('feedback').classList.remove('hide');
-  $('toScore').disabled = false;
-  $('reveal').disabled = true;
-}
-
-// ===== BẢNG ĐIỂM =====
-function renderTeams(target,interactive) {
-  const container = $(target);
-  container.innerHTML = '';
-
-  scores.forEach((points,i) => {
-    const box = document.createElement('div');
-    box.className = 'team';
-
-    box.innerHTML = `
-      <strong>ĐỘI ${'ABCD'[i]}</strong>
-      <b>${points} điểm</b>
-    `;
-
-    if(interactive) {
-      const btn = document.createElement('button');
-
-      btn.textContent = awarded[i]
-        ? '✓ Đúng (+10)'
-        : 'Chọn đội đúng';
-
-      btn.classList.toggle('selected',awarded[i]);
-
-      btn.onclick = () => {
-        awarded[i] = !awarded[i];
-        scores[i] += awarded[i] ? 10 : -10;
-        renderTeams(target,true);
-      };
-
-      box.append(btn);
+    const { entries } = state.shops[state.selected];
+    const totals = { sale: 0, expense: 0, capital: 0, cash: 0, bank: 0 };
+    for (const entry of entries) {
+      totals[entry.type] += entry.amount;
+      totals[entry.method] += entry.type === "expense" ? -entry.amount : entry.amount;
     }
 
-    container.append(box);
+    const figures = {
+      capital: totals.capital,
+      revenue: totals.sale,
+      expense: totals.expense,
+      profit: totals.sale - totals.expense,
+      cash: totals.cash,
+      bank: totals.bank,
+      balance: totals.cash + totals.bank
+    };
+
+    for (const [id, amount] of Object.entries(figures)) {
+      $(id).textContent = money(amount);
+      $(id).classList.toggle("loss", amount < 0);
+    }
+
+    $("rows").replaceChildren();
+    $("empty").hidden = entries.length > 0;
+    $("history").hidden = entries.length === 0;
+
+    for (let index = entries.length - 1; index >= 0; index--) {
+      const entry = entries[index];
+      const row = $("rows").insertRow();
+      const description = entry.type === "sale"
+        ? `${entry.description} · ${entry.quantity} × ${money(entry.price)}`
+        : entry.description;
+
+      for (const value of [
+        new Date(entry.time).toLocaleString("vi-VN"),
+        typeNames[entry.type],
+        description,
+        methodNames[entry.method],
+        `${entry.type === "expense" ? "−" : "+"}${money(entry.amount)}`
+      ]) {
+        row.insertCell().textContent = value;
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "delete";
+      button.textContent = "Xóa";
+      button.setAttribute("aria-label", `Xóa giao dịch ${entry.description}`);
+      button.addEventListener("click", () => {
+        if (confirm(`Xóa giao dịch “${entry.description}”?`)) {
+          updateEntries(entries.filter((_, i) => i !== index), "Đã xóa giao dịch.");
+        }
+      });
+      row.insertCell().append(button);
+    }
+  }
+
+  function updateFields() {
+    const isSale = $("type").value === "sale";
+    $("quantity-label").hidden = !isSale;
+    $("quantity-label").style.display = isSale ? "" : "none";
+    $("quantity").disabled = !isSale;
+    $("price-label").textContent = isSale ? "Đơn giá (đ)" : "Số tiền (đ)";
+    $("description").placeholder = {
+      sale: "Ví dụ Nước chanh",
+      expense: "Ví dụ Mua nguyên liệu",
+      capital: "Ví dụ Vốn ban đầu của lớp"
+    }[$("type").value];
+  }
+
+  $("shop").addEventListener("change", () => {
+    if (save({ ...state, selected: Number($("shop").value) }, "")) {
+      $("entry-form").reset();
+      updateFields();
+    } else {
+      $("shop").value = String(state.selected);
+    }
   });
-}
 
-// ===== HOÀN THÀNH CÂU HỎI =====
-function finishQuestion() {
-  if(current<3) {
-    current++;
-    awarded = [false,false,false,false];
-    renderQuestion();
-  } else {
-    stopTimer();
-    renderTeams('finalScores',false);
-    show('opened');
-  }
-}
+  $("shop-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("shop-name").value.trim();
+    if (!name) {
+      $("status").textContent = "Nhập tên lớp hoặc CLB để thêm gian hàng.";
+      $("shop-name").focus();
+      return;
+    }
+    const existing = state.shops.findIndex(
+      (shop) => shop.name.toLocaleLowerCase("vi-VN") === name.toLocaleLowerCase("vi-VN")
+    );
+    const shops = existing >= 0 ? state.shops : [...state.shops, { name, entries: [] }];
+    const selected = existing >= 0 ? existing : shops.length - 1;
+    const message = existing >= 0 ? "Đã mở gian hàng có sẵn." : "Đã thêm gian hàng.";
 
-// ===== KHỞI ĐỘNG LẠI =====
-function reset() {
-  stopTimer();
+    if (save({ shops, selected }, message)) {
+      $("shop-name").value = "";
+      $("entry-form").reset();
+      updateFields();
+    }
+  });
 
-  current = 0;
-  scores = [0,0,0,0];
-  awarded = [false,false,false,false];
-  revealed = false;
+  $("type").addEventListener("change", updateFields);
 
-  show('intro');
-}
+  $("entry-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const type = $("type").value;
+    const description = $("description").value.trim();
+    if (!description) {
+      $("status").textContent = "Nhập nội dung giao dịch.";
+      $("description").focus();
+      return;
+    }
 
-// ===== GÁN SỰ KIỆN =====
-document.querySelectorAll('[data-go]').forEach(b =>
-  b.onclick = () => show(b.dataset.go)
-);
+    const price = $("price").valueAsNumber;
+    const quantity = type === "sale" ? $("quantity").valueAsNumber : 1;
+    const entry = {
+      type, description, price, quantity,
+      method: $("method").value,
+      amount: price * quantity,
+      time: Date.now()
+    };
+    const entries = state.shops[state.selected].entries;
 
-$('start').onclick = renderQuestion;
+    if (updateEntries([...entries, entry], "Đã lưu giao dịch.")) {
+      $("description").value = "";
+      $("price").value = "";
+      $("quantity").value = "1";
+      $("description").focus();
+    }
+  });
 
-$('reveal').onclick = reveal;
-
-$('toScore').onclick = () => {
-  renderTeams('teams',true);
-  $('scoreTitle').textContent =
-    `CHẤM ĐIỂM – CÂU ${current+1}`;
-  show('score');
-};
-
-$('backQuiz').onclick = () => show('quiz');
-
-$('next').onclick = finishQuestion;
-
-$('restart').onclick = () => {
-  if(confirm('Bắt đầu lại trò chơi và xóa bảng điểm?')) {
-    reset();
-  }
-};
-
-$('timerToggle').onclick = () => {
-  if(revealed) return;
-
-  if(running) {
-    stopTimer();
-    $('timerToggle').textContent = '▶ Tiếp tục';
-  } else if(remaining>0) {
-    countdown();
-  }
-};
-
-$('fullscreen').onclick = () => {
-  if(document.fullscreenElement) {
-    document.exitFullscreen();
-  } else {
-    document.documentElement.requestFullscreen?.();
-  }
-};
+  render();
+  updateFields();
 </script>
-
 </body>
 </html>
