@@ -113,7 +113,7 @@
     }
 
     .rules li + li { margin-top: 8px; }
-    #open-form { margin-top: 10px; }
+    #open-map { margin-top: 10px; }
 
     .button:disabled {
       border-color: #e5d9d5;
@@ -161,14 +161,14 @@
         <details class="rules">
           <summary class="button">Đọc quy định chung</summary>
           <ul>
-            <li>Mỗi gian hàng cử một bạn đại diện điền biểu mẫu sau khi thống nhất nội dung với giáo viên phụ trách.</li>
+            <li>Mỗi gian hàng cử một bạn đại diện chọn vị trí trên sơ đồ và điền biểu mẫu sau khi thống nhất nội dung với giáo viên phụ trách.</li>
             <li>Ghi rõ tên mặt hàng, giá dự kiến và số lượng chuẩn bị. Thông tin nào chưa thống nhất thì ghi “Chưa chốt”.</li>
             <li>Gian hàng bán đồ ăn, thức uống cần giữ vệ sinh và thông báo cho khách nếu món có thành phần dễ gây dị ứng.</li>
             <li>Tên gian hàng, ảnh và thông tin sản phẩm có thể được giới thiệu trên website thử nghiệm. Thông tin liên hệ chỉ dùng để trao đổi về việc đăng ký.</li>
           </ul>
         </details>
 
-        <button id="open-form" class="button" type="button" disabled>
+        <button id="open-map" class="button" type="button" disabled>
           Đăng ký gian hàng
         </button>
       </div>
@@ -176,7 +176,8 @@
   </main>
 
   <script>
-    const formUrl = "https://forms.gle/1kU99qHRvQzwQD3N8";
+    // Đường dẫn sang trang sơ đồ gian hàng (đặt file sodo.html cùng thư mục với file này)
+    const mapUrl = "./sodo.html";
 
     const opensAt = "2026-12-02T07:00:00+07:00";
     const closesAt = "2026-12-10T21:00:00+07:00";
@@ -187,7 +188,7 @@
       Number.isFinite(opens) && Number.isFinite(closes) && opens < closes;
 
     const status = document.getElementById("status");
-    const formButton = document.getElementById("open-form");
+    const mapButton = document.getElementById("open-map");
 
     if (hasSchedule) {
       const format = new Intl.DateTimeFormat("vi-VN", {
@@ -224,21 +225,21 @@
     function updateRegistration() {
       const state = registrationState(Date.now());
       const canOpen = state === "open";
-      const label = canOpen ? "Đã rõ, mở biểu mẫu" : "Đăng ký gian hàng";
+      const label = canOpen ? "Đã rõ, chọn vị trí gian hàng" : "Đăng ký gian hàng";
 
       if (status.textContent.trim() !== messages[state]) {
         status.textContent = messages[state];
       }
 
-      formButton.disabled = !canOpen;
-      if (formButton.textContent.trim() !== label) {
-        formButton.textContent = label;
+      mapButton.disabled = !canOpen;
+      if (mapButton.textContent.trim() !== label) {
+        mapButton.textContent = label;
       }
     }
 
-    formButton.addEventListener("click", () => {
+    mapButton.addEventListener("click", () => {
       if (registrationState(Date.now()) === "open") {
-        window.location.assign(formUrl);
+        window.location.assign(mapUrl);
       } else {
         updateRegistration();
       }
