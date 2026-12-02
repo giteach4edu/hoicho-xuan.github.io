@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe2df">
+  <title>Khám phá gian hàng | Hội chợ Xuân 2026</title>
+
+  <style>
+    :root {
+      --red: #a8222b;
+      --ink: #572b26;
+      --green: #346342;
+      --cream: #fff9f2;
+      --line: #f0cec4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffdadc, #fff3e9 75%);
+      color: var(--ink);
+      font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
+    }
+
+    .wrap {
+      width: min(900px, calc(100% - 24px));
+      margin-inline: auto;
+    }
+
+    a { color: var(--red); }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 10px 0 20px;
+      padding: 10px clamp(14px, 3vw, 26px);
+      border: 2px solid white;
+      border-radius: 32px;
+      background: var(--cream);
+      box-shadow: 0 6px 20px #9d232215;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .flower { font-size: 1.5rem; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+    .menu a, .back { font-weight: 700; text-underline-offset: 4px; }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--red);
+      line-height: 1.15;
+      font-size: clamp(1.75rem, 4vw, 2.7rem);
+    }
+
+    h3 { margin: 0; }
+
+    .panel, .card, .product {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--cream);
+    }
+
+    .panel { padding: clamp(18px, 4vw, 42px); }
+    .back { display: inline-block; margin-bottom: 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+
+    .filters button {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--red);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--red);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 14px;
+    }
+
+    .card, .product { overflow: hidden; }
+    .card { display: block; color: inherit; text-decoration: none; }
+    .card:hover { border-color: var(--red); }
+
+    .card img, .product img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .card-copy { padding: 12px 14px; }
+    .card-copy p { margin: 4px 0 0; }
+    .price { color: var(--red); font-size: 1.2rem; font-weight: 800; }
+
+    .stock {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e4f2e5;
+      color: #24563a;
+      font-weight: 700;
+    }
+
+    .sold { background: #eee4df; color: #594344; }
+
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 14px 12px 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: #73514c;
+      font-size: .875rem;
+      line-height: 1.6;
+    }
+
+    footer p { margin: 0; }
+    footer p + p { margin-top: 4px; }
+
+    @media (max-width: 580px) {
+      nav { justify-content: center; margin-bottom: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .products { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap">
+    <nav aria-label="Điều hướng chính">
+      <a class="brand" href="./index.html">
+        <span class="flower" aria-hidden="true">🌸</span>
+        Hội chợ Xuân 2026
+      </a>
+      <div class="menu">
+        <a href="./index.html#gioi-thieu">Giới thiệu</a>
+        <a href="./index.html#quy-dinh">Quy định chung</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="danh-sach" class="panel" data-page>
+      <a class="back" href="./index.html">Về trang chủ</a>
+      <h2 tabindex="-1">Khám phá gian hàng</h2>
+
+      <div class="filters" role="group" aria-label="Lọc gian hàng">
+        <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
+        <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
+      </div>
+
+      <div id="shop-list" class="grid"></div>
+    </section>
+
+    <section id="chi-tiet" class="panel" data-page hidden>
+      <a class="back" href="#">Về danh sách gian hàng</a>
+      <h2 id="shop-title" tabindex="-1"></h2>
+      <p id="shop-category"></p>
+      <div id="product-list" class="grid products"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Hội chợ Xuân 2026 · Trải nghiệm quản lý gian hàng</p>
+    <p><strong>Hỗ trợ liên hệ</strong>....</p>
+  </footer>
+
+  <script>
+    // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
+    const shops = [
+      {
+        id: "11a3", name: "11A3", type: "class",
+        category: "Nước giải khát", icon: "🍋",
+        products: [
+          ["Nước chanh", 15000, 24, "ly", 1],
+          ["Trà đào", 20000, 12, "ly", 2],
+          ["Trà tắc", 12000, 0, "ly", 3]
+        ]
+      },
+      {
+        id: "11a4", name: "11A4", type: "class",
+        category: "Đồ ăn vặt", icon: "🍢",
+        products: [
+          ["Bánh tráng trộn", 18000, 16, "phần", 4],
+          ["Cá viên chiên", 15000, 20, "xiên", 5]
+        ]
+      },
+      {
+        id: "12a1", name: "12A1", type: "class",
+        category: "Bánh và mứt Tết", icon: "🌿",
+        products: [
+          ["Bánh chưng", 35000, 8, "bánh", 6],
+          ["Mứt dừa", 25000, 14, "gói", 7]
+        ]
+      },
+      {
+        id: "van-nghe", name: "CLB Văn nghệ", type: "club",
+        category: "Đồ handmade", icon: "🌼",
+        products: [
+          ["Móc khóa hoa len", 25000, 10, "cái", 8],
+          ["Thiệp Tết thủ công", 15000, 18, "tấm", 9]
+        ]
+      }
+    ];
+
+    const pages = document.querySelectorAll("[data-page]");
+    const filters = document.querySelectorAll("[data-filter]");
+    const shopList = document.getElementById("shop-list");
+    const productList = document.getElementById("product-list");
+    const money = new Intl.NumberFormat("vi-VN");
+
+    function renderShops(filter) {
+      shopList.innerHTML = shops
+        .filter(shop => filter === "all" || shop.type === filter)
+        .map(shop => `
+          <a class="card" href="#${shop.id}">
+            <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
+            <div class="card-copy">
+              <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
+              <p>${shop.category}</p>
+            </div>
+          </a>
+        `).join("");
+    }
+
+    function renderProducts(shop) {
+      document.getElementById("shop-title").textContent = shop.name;
+      document.getElementById("shop-category").textContent = shop.category;
+
+      productList.innerHTML = shop.products
+        .map(([name, price, stock, unit, image]) => `
+          <article class="product">
+            <img src="./assets/mon-${image}.webp" alt="${name}">
+            <div class="card-copy">
+              <h3>${name}</h3>
+              <div class="price">${money.format(price)} đ</div>
+              <span class="stock ${stock === 0 ? "sold" : ""}">
+                ${stock === 0 ? "Hết hàng" : `Còn ${stock} ${unit}`}
+              </span>
+            </div>
+          </article>
+        `).join("");
+    }
+
+    function showPage(moveFocus = false) {
+      const id = location.hash.slice(1);
+      const shop = shops.find(item => item.id === id);
+      let pageId = "danh-sach";
+
+      if (shop) {
+        renderProducts(shop);
+        pageId = "chi-tiet";
+      }
+
+      pages.forEach(page => {
+        page.hidden = page.id !== pageId;
+      });
+
+      if (moveFocus) {
+        window.scrollTo(0, 0);
+        document.getElementById(pageId)
+          .querySelector("[tabindex='-1']")
+          .focus({ preventScroll: true });
+      }
+    }
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        renderShops(button.dataset.filter);
+      });
+    });
+
+    renderShops("all");
+    showPage();
+    window.addEventListener("hashchange", () => showPage(true));
+  </script>
+</body>
+</html>
