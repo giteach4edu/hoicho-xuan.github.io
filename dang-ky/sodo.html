@@ -394,7 +394,7 @@
     </section>
   </main>
 
-  <script>
+ <script>
     // =========================================================================
     // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
     // =========================================================================
@@ -451,7 +451,7 @@
         phaseTitleEl.textContent = "🔥 ĐANG ĐẤU GIÁ KHU VỰC VIP (Gian Thường mở sau khi hết giờ)";
         phaseTimerEl.textContent = `Còn lại: ${formatCountdown(serverData.auctionEnd - now)}`;
       } else if (phase === "OPEN_STANDARD") {
-        phaseTitleEl.textContent = "🟢 Đã kết thúc đấu giá VIP — Đang mở chọn nhanh Khu vực Thường!";
+        phaseTitleEl.textContent = "🟢 Đã kết thúc đấu giá VIP — Mở chọn gian Thường & VIP còn trống!";
         phaseTimerEl.textContent = "Ai chọn trước được trước";
       }
     }
@@ -469,32 +469,34 @@
       container.innerHTML = "";
 
       idList.forEach((id) => {
+        const isVipDefault = id.startsWith("V");
         const info = serverData.stalls[id] || {
           id,
-          type: id.startsWith("V") ? "VIP" : "THUONG",
-          status: "TRONG",
+          type: isVipDefault ? "VIP" : "Thường",
+          status: "Trống",
           className: "",
-          price: id.startsWith("V") ? 70000 : 50000
+          price: isVipDefault ? 70000 : 50000
         };
 
+        const isVip = info.type === "VIP";
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "stall-btn";
 
-        if (info.status === "DA_CHOT") {
+        if (info.status === "Đã chốt") {
           btn.classList.add("taken");
-        } else if (info.status === "DANG_DAU_GIA") {
+        } else if (info.status === "Đang đấu giá") {
           btn.classList.add("bidding");
         } else {
-          btn.classList.add(info.type === "VIP" ? "vip" : "std");
+          btn.classList.add(isVip ? "vip" : "std");
         }
 
         if (selectedId === id) btn.classList.add("selected");
 
-        let subText = info.type === "VIP" ? "70k" : "50k";
-        if (info.status === "DANG_DAU_GIA") {
-          subText = `${info.className}·${info.price / 1000}k`;
-        } else if (info.status === "DA_CHOT") {
+        let subText = isVip ? "70k" : "50k";
+        if (info.status === "Đang đấu giá") {
+          subText = `${info.className}·${Math.round(info.price / 1000)}k`;
+        } else if (info.status === "Đã chốt") {
           subText = info.className || "Đã chốt";
         }
 
@@ -515,7 +517,7 @@
       const isVip = info.type === "VIP";
 
       // 1. Gian đã chốt xong
-      if (info.status === "DA_CHOT") {
+      if (info.status === "Đã chốt") {
         stallDetailEl.innerHTML = `
           <h3>🔒 Gian ${id} (${isVip ? "Khu VIP" : "Khu Thường"}) — ĐÃ CHỐT</h3>
           <p style="margin:0;">Thuộc về: <strong>${info.className}</strong> · Giá chốt: <strong>${formatMoney(info.price)}</strong></p>
@@ -526,19 +528,18 @@
 
       // 2. Gian VIP
       if (isVip) {
-        const hasBidder = info.status === "DANG_DAU_GIA";
+        const hasBidder = info.status === "Đang đấu giá" || Boolean(info.className);
         const minBid = hasBidder ? info.price + 5000 : 70000;
 
-        stallDetailEl.innerHTML = `
-          <h3>⭐ Gian ${id} — Khu vực VIP (Đấu giá)</h3>
-          <p style="margin:0;">
-            ${hasBidder
-              ? `Đang dẫn đầu: <strong>${info.className}</strong> với mức <strong>${formatMoney(info.price)}</strong>. Giá đặt tiếp theo tối thiểu: <strong>${formatMoney(minBid)}</strong>.`
-              : `Chưa có lớp đặt giá. Giá khởi điểm: <strong>70.000đ</strong> (bước giá tối thiểu 5.000đ).`}
-          </p>
-        `;
-
         if (phase === "AUCTION_VIP") {
+          stallDetailEl.innerHTML = `
+            <h3>⭐ Gian ${id} — Khu vực VIP (Đấu giá)</h3>
+            <p style="margin:0;">
+              ${hasBidder
+                ? `Đang dẫn đầu: <strong>${info.className}</strong> với mức <strong>${formatMoney(info.price)}</strong>. Giá đặt tiếp theo tối thiểu: <strong>${formatMoney(minBid)}</strong>.`
+                : `Chưa có lớp đặt giá. Giá khởi điểm: <strong>70.000đ</strong> (bước giá tối thiểu 5.000đ).`}
+            </p>
+          `;
           bookingForm.hidden = false;
           bidField.hidden = false;
           inputPrice.min = minBid;
@@ -546,7 +547,23 @@
             inputPrice.value = minBid;
           }
           submitBtn.textContent = `Đặt giá đấu giá gian ${id}`;
+        } else if (phase === "OPEN_STANDARD" && info.status === "Trống" && !hasBidder) {
+          stallDetailEl.innerHTML = `
+            <h3>⭐ Gian ${id} — Khu vực VIP còn trống (Giá mở bán 70.000đ)</h3>
+            <p style="margin:0;">Đã hết giờ đấu giá nhưng gian này chưa có lớp đặt. Điền thông tin bên dưới để chốt mua với giá <strong>70.000đ</strong>.</p>
+          `;
+          bookingForm.hidden = false;
+          bidField.hidden = true;
+          submitBtn.textContent = `Chốt mua gian ${id} (70.000đ)`;
         } else {
+          stallDetailEl.innerHTML = `
+            <h3>⭐ Gian ${id} — Khu vực VIP (Đã kết thúc đấu giá)</h3>
+            <p style="margin:0;">
+              ${hasBidder
+                ? `Mức giá cao nhất hiện tại: <strong>${info.className}</strong> · <strong>${formatMoney(info.price)}</strong> (chờ Ban Tổ Chức chốt sổ).`
+                : `Đã hết thời gian đăng ký.`}
+            </p>
+          `;
           bookingForm.hidden = true;
         }
         return;
@@ -576,9 +593,12 @@
       e.preventDefault();
       if (!selectedId) return;
 
+      const info = serverData?.stalls?.[selectedId];
+      const phase = getPhase();
       const className = document.getElementById("input-class").value.trim();
       const phone = document.getElementById("input-phone").value.trim();
-      const bidPrice = Number(inputPrice.value);
+      const isBuyOpenVip = info?.type === "VIP" && phase === "OPEN_STANDARD" && info?.status === "Trống";
+      const bidPrice = isBuyOpenVip ? 70000 : Number(inputPrice.value);
 
       submitBtn.disabled = true;
       feedbackEl.className = "feedback";
@@ -619,7 +639,7 @@
 
     fetchBoardData();
     setInterval(updatePhaseBanner, 1000);
-    setInterval(fetchBoardData, 5000); // Tự động đồng bộ giá & ô trống mỗi 5 giây
+    setInterval(fetchBoardData, 5000);
   </script>
 </body>
 </html>
