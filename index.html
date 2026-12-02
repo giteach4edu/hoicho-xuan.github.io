@@ -15,7 +15,7 @@
       --line: #f0cec4;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
     body {
@@ -89,7 +89,6 @@
 
     h1 span { display: block; font-size: 1.12em; }
     h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 4vw, 2.7rem); }
-    h3 { margin: 0; }
 
     .hero-img {
       position: absolute;
@@ -163,64 +162,14 @@
 
     .feedback-button:hover { background: #ffe0df; }
 
-    .panel, .card, .product {
+    .panel {
       border: 1px solid var(--line);
       border-radius: 20px;
       background: var(--cream);
+      padding: clamp(18px, 4vw, 42px);
     }
 
-    .panel { padding: clamp(18px, 4vw, 42px); }
     .back { display: inline-block; margin-bottom: 16px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
-
-    .filters button {
-      padding: 7px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: white;
-      color: var(--red);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filters button[aria-pressed="true"] {
-      background: var(--red);
-      color: white;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-      gap: 14px;
-    }
-
-    .card, .product { overflow: hidden; }
-    .card { display: block; color: inherit; text-decoration: none; }
-    .card:hover { border-color: var(--red); }
-
-    .card img, .product img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .card-copy { padding: 12px 14px; }
-    .card-copy p { margin: 4px 0 0; }
-    .price { color: var(--red); font-size: 1.2rem; font-weight: 800; }
-
-    .stock {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #e4f2e5;
-      color: #24563a;
-      font-weight: 700;
-    }
-
-    .sold { background: #eee4df; color: #594344; }
 
     :focus-visible {
       outline: 3px solid var(--green);
@@ -261,11 +210,6 @@
 
       h1 { font-size: clamp(1.85rem, 7vw, 2.7rem); }
     }
-
-    @media (max-width: 480px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .products { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 
@@ -291,7 +235,7 @@
         <h1 tabindex="-1">Hội chợ Xuân <span>2026</span></h1>
 
         <div class="hero-actions">
-          <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
+          <a class="cta" href="./khampha.html">Khám phá gian hàng</a>
           <a class="cta cta-outline" href="./dang-ky/index.html">
             Đăng ký gian hàng
           </a>
@@ -307,9 +251,9 @@
 
     <div class="hero-feedback">
       <a class="feedback-button" href="https://forms.gle/86zGE4Ak6dQYU3XEA">
-  <span aria-hidden="true">💬</span>
-  Góp ý trải nghiệm
-</a>
+        <span aria-hidden="true">💬</span>
+        Góp ý trải nghiệm
+      </a>
     </div>
 
     <section id="gioi-thieu" class="panel" data-page hidden>
@@ -329,7 +273,7 @@
         Hình ảnh, giá bán và số lượng hiện tại là dữ liệu minh họa.
       </p>
 
-      <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
+      <a class="cta" href="./khampha.html">Khám phá gian hàng</a>
     </section>
 
     <section id="quy-dinh" class="panel" data-page hidden>
@@ -343,26 +287,6 @@
         <li>Bỏ rác đúng nơi quy định và giữ vệ sinh chung.</li>
       </ul>
     </section>
-
-    <section id="gian-hang" class="panel" data-page hidden>
-      <a class="back" href="#trang-chu">Về trang chủ</a>
-      <h2 tabindex="-1">Khám phá gian hàng</h2>
-
-      <div class="filters" role="group" aria-label="Lọc gian hàng">
-        <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-        <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
-        <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
-      </div>
-
-      <div id="shop-list" class="grid"></div>
-    </section>
-
-    <section id="chi-tiet" class="panel" data-page hidden>
-      <a class="back" href="#gian-hang">Về danh sách gian hàng</a>
-      <h2 id="shop-title" tabindex="-1"></h2>
-      <p id="shop-category"></p>
-      <div id="product-list" class="grid products"></div>
-    </section>
   </main>
 
   <footer class="wrap">
@@ -371,93 +295,11 @@
   </footer>
 
   <script>
-    // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
-    const shops = [
-      {
-        id: "11a3", name: "11A3", type: "class",
-        category: "Nước giải khát", icon: "🍋",
-        products: [
-          ["Nước chanh", 15000, 24, "ly", 1],
-          ["Trà đào", 20000, 12, "ly", 2],
-          ["Trà tắc", 12000, 0, "ly", 3]
-        ]
-      },
-      {
-        id: "11a4", name: "11A4", type: "class",
-        category: "Đồ ăn vặt", icon: "🍢",
-        products: [
-          ["Bánh tráng trộn", 18000, 16, "phần", 4],
-          ["Cá viên chiên", 15000, 20, "xiên", 5]
-        ]
-      },
-      {
-        id: "12a1", name: "12A1", type: "class",
-        category: "Bánh và mứt Tết", icon: "🌿",
-        products: [
-          ["Bánh chưng", 35000, 8, "bánh", 6],
-          ["Mứt dừa", 25000, 14, "gói", 7]
-        ]
-      },
-      {
-        id: "van-nghe", name: "CLB Văn nghệ", type: "club",
-        category: "Đồ handmade", icon: "🌼",
-        products: [
-          ["Móc khóa hoa len", 25000, 10, "cái", 8],
-          ["Thiệp Tết thủ công", 15000, 18, "tấm", 9]
-        ]
-      }
-    ];
-
     const pages = document.querySelectorAll("[data-page]");
-    const filters = document.querySelectorAll("[data-filter]");
-    const shopList = document.getElementById("shop-list");
-    const productList = document.getElementById("product-list");
-    const money = new Intl.NumberFormat("vi-VN");
-
-    function renderShops(filter) {
-      shopList.innerHTML = shops
-        .filter(shop => filter === "all" || shop.type === filter)
-        .map(shop => `
-          <a class="card" href="#gian-hang/${shop.id}">
-            <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
-            <div class="card-copy">
-              <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
-              <p>${shop.category}</p>
-            </div>
-          </a>
-        `).join("");
-    }
-
-    function renderProducts(shop) {
-      document.getElementById("shop-title").textContent = shop.name;
-      document.getElementById("shop-category").textContent = shop.category;
-
-      productList.innerHTML = shop.products
-        .map(([name, price, stock, unit, image]) => `
-          <article class="product">
-            <img src="./assets/mon-${image}.webp" alt="${name}">
-            <div class="card-copy">
-              <h3>${name}</h3>
-              <div class="price">${money.format(price)} đ</div>
-              <span class="stock ${stock === 0 ? "sold" : ""}">
-                ${stock === 0 ? "Hết hàng" : `Còn ${stock} ${unit}`}
-              </span>
-            </div>
-          </article>
-        `).join("");
-    }
 
     function showPage(moveFocus = false) {
-      const [route, id] = location.hash.slice(1).split("/");
-      const shop = shops.find(item => item.id === id);
-      let pageId = "trang-chu";
-
-      if (route === "gian-hang" && shop) {
-        renderProducts(shop);
-        pageId = "chi-tiet";
-      } else if (["gian-hang", "gioi-thieu", "quy-dinh"].includes(route)) {
-        pageId = route;
-      }
+      const route = location.hash.slice(1);
+      const pageId = ["gioi-thieu", "quy-dinh"].includes(route) ? route : "trang-chu";
 
       pages.forEach(page => {
         page.hidden = page.id !== pageId;
@@ -471,16 +313,6 @@
       }
     }
 
-    filters.forEach(button => {
-      button.addEventListener("click", () => {
-        filters.forEach(item => {
-          item.setAttribute("aria-pressed", String(item === button));
-        });
-        renderShops(button.dataset.filter);
-      });
-    });
-
-    renderShops("all");
     showPage();
     window.addEventListener("hashchange", () => showPage(true));
   </script>
