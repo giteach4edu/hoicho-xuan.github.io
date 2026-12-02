@@ -136,6 +136,33 @@
       font-size: .875rem;
     }
 
+    .hero-feedback {
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 12px 0 0;
+    }
+
+    #trang-chu[hidden] + .hero-feedback { display: none; }
+
+    .feedback-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid #edb2b6;
+      border-radius: 999px;
+      background: #fff2ef;
+      box-shadow: 0 3px 10px #a8222b15;
+      color: #92222e;
+      font-size: .925rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .feedback-button:hover { background: #ffe0df; }
+
     .panel, .card, .product {
       border: 1px solid var(--line);
       border-radius: 20px;
@@ -194,8 +221,24 @@
     }
 
     .sold { background: #eee4df; color: #594344; }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-    footer { padding-block: 18px; font-size: .875rem; }
+
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 14px 12px 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: #73514c;
+      font-size: .875rem;
+      line-height: 1.6;
+    }
+
+    footer p { margin: 0; }
+    footer p + p { margin-top: 4px; }
 
     @media (max-width: 580px) {
       nav { justify-content: center; margin-bottom: 14px; }
@@ -262,20 +305,30 @@
            alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
     </section>
 
+    <div class="hero-feedback">
+      <a class="feedback-button" href="./gop-y/index.html">
+        <span aria-hidden="true">🐾</span>
+        Góp ý trải nghiệm
+      </a>
+    </div>
+
     <section id="gioi-thieu" class="panel" data-page hidden>
       <a class="back" href="#trang-chu">Về trang chủ</a>
       <h2 tabindex="-1">Giới thiệu</h2>
+
       <p>
         Đây là trang web dùng để giới thiệu các gian hàng của lớp và câu lạc bộ
         tại Hội chợ Xuân 2026 của Trường THPT Bùi Hữu Nghĩa. Các bạn có thể
         khám phá từng gian hàng, xem ảnh sản phẩm, giá bán và số lượng còn
         trên điện thoại.
       </p>
+
       <p>
         Trang web đang trong giai đoạn thử nghiệm để học sinh trải nghiệm
         cách giới thiệu sản phẩm và quản lý thông tin gian hàng bằng công nghệ.
         Hình ảnh, giá bán và số lượng hiện tại là dữ liệu minh họa.
       </p>
+
       <a class="cta" href="#gian-hang">Khám phá gian hàng</a>
     </section>
 
@@ -283,6 +336,7 @@
       <a class="back" href="#trang-chu">Về trang chủ</a>
       <h2 tabindex="-1">Quy định chung</h2>
       <p><strong>Nội dung mẫu để nhà trường duyệt.</strong></p>
+
       <ul>
         <li>Xếp hàng và giữ lối đi thông thoáng.</li>
         <li>Xem giá và hỏi trực tiếp gian hàng trước khi mua.</li>
@@ -310,18 +364,11 @@
       <div id="product-list" class="grid products"></div>
     </section>
   </main>
-<p style="margin: 6px 0 0;">
-  <a href="./gop-y/index.html">Góp ý trải nghiệm website</a>
-</p>
-<footer class="wrap"
-        style="margin-top: 18px; padding: 14px 12px 20px;
-               border-top: 1px solid #f0cec4; text-align: center;
-               color: #73514c; font-size: .875rem; line-height: 1.6;">
-  <p style="margin: 0;">Hội chợ Xuân 2026 · Trải nghiệm quản lý gian hàng</p>
-  <p style="margin: 4px 0 0;">
-    <strong>Hỗ trợ liên hệ</strong>....
-  </p>
-</footer>
+
+  <footer class="wrap">
+    <p>Hội chợ Xuân 2026 · Trải nghiệm quản lý gian hàng</p>
+    <p><strong>Hỗ trợ liên hệ</strong>....</p>
+  </footer>
 
   <script>
     // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
