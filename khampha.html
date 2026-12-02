@@ -13,10 +13,11 @@
       --green: #346342;
       --cream: #fff9f2;
       --line: #f0cec4;
-      --vip-bg: #fff200;
+      --vip-bg: #fff6b3;
       --std-bg: #ffffff;
-      --taken-bg: #e2e8f0;
-      --taken-text: #475569;
+      --booked-bg: #fee2e2;
+      --booked-border: #a8222b;
+      --booked-text: #7f1d1d;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -80,7 +81,7 @@
 
     .panel { padding: clamp(18px, 4vw, 42px); }
     .back { display: inline-block; margin-bottom: 16px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
 
     .filters button {
       padding: 7px 14px;
@@ -96,6 +97,26 @@
     .filters button[aria-pressed="true"] {
       background: var(--red);
       color: white;
+      border-color: var(--red);
+    }
+
+    .filters button.map-tab-btn {
+      margin-left: auto;
+      border: 1.5px solid var(--red);
+      background: #fff1ed;
+      color: var(--red);
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(168, 34, 43, 0.14);
+    }
+
+    .filters button.map-tab-btn:hover {
+      background: #ffe0d8;
+    }
+
+    .filters button.map-tab-btn[aria-pressed="true"] {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(168, 34, 43, 0.25);
     }
 
     .grid {
@@ -108,31 +129,11 @@
     .card { display: block; color: inherit; text-decoration: none; }
     .card:hover { border-color: var(--red); }
 
-    button.card {
-      width: 100%;
-      padding: 0;
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-
     .card img, .product img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-    }
-
-    .stall-card-thumb {
-      display: grid;
-      place-items: center;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, #fff3c4, #ffe4e6);
-      color: var(--red);
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
     }
 
     .card-copy { padding: 12px 14px; }
@@ -151,10 +152,10 @@
 
     .sold { background: #eee4df; color: #594344; }
 
-    /* Sơ đồ vị trí gian hàng cho khách tham quan */
+    /* Sơ đồ vị trí các gian hàng đã chốt cho khách */
     .map-section {
-      margin-top: 28px;
-      padding-top: 22px;
+      margin-top: 12px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
     }
 
@@ -197,13 +198,13 @@
       width: 15px;
       height: 15px;
       border-radius: 4px;
-      border: 1.5px solid #374151;
+      border: 1.5px solid #4b5563;
       display: inline-block;
     }
 
     .map-dot.vip { background: var(--vip-bg); }
     .map-dot.std { background: var(--std-bg); }
-    .map-dot.booked { background: var(--taken-bg); border-color: #64748b; }
+    .map-dot.booked { background: var(--booked-bg); border-color: var(--booked-border); }
 
     .map-scroll {
       width: 100%;
@@ -331,12 +332,11 @@
 
     .guest-stall {
       appearance: none;
-      border: 1.5px solid #374151;
+      border: 1.5px solid #6b7280;
       border-radius: 5px;
       font-family: inherit;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 2px;
@@ -344,21 +344,37 @@
       transition: transform 0.12s ease;
     }
 
-    .top-stalls-row .guest-stall { height: 50px; }
+    .top-stalls-row .guest-stall { height: 48px; }
     .side-column .guest-stall { height: 32px; width: 100%; }
 
-    .guest-stall-code { font-weight: 900; font-size: 0.72rem; }
-    .guest-stall-sub { font-size: 0.6rem; font-weight: 700; }
+    .guest-stall.vip { background: var(--vip-bg); color: #6b7280; opacity: 0.72; }
+    .guest-stall.std { background: var(--std-bg); color: #6b7280; opacity: 0.72; }
 
-    .guest-stall.vip { background: var(--vip-bg); color: #1f2937; }
-    .guest-stall.std { background: var(--std-bg); color: #1f2937; }
-    .guest-stall.booked { background: var(--taken-bg); border-color: #64748b; color: var(--taken-text); }
+    .guest-stall.booked {
+      background: var(--booked-bg);
+      border-color: var(--booked-border);
+      color: var(--booked-text);
+      opacity: 1;
+    }
 
-    .guest-stall:hover { transform: scale(1.06); z-index: 2; }
+    .guest-stall-class {
+      font-weight: 900;
+      font-size: 0.74rem;
+      word-break: break-word;
+      text-align: center;
+    }
+
+    .guest-stall-empty {
+      font-size: 0.62rem;
+      font-weight: 600;
+    }
+
+    .guest-stall:hover { transform: scale(1.06); z-index: 2; opacity: 1; }
     .guest-stall.highlighted {
       background: var(--red) !important;
       color: #ffffff !important;
       border-color: #450a0a !important;
+      opacity: 1 !important;
       transform: scale(1.08);
       z-index: 3;
     }
@@ -392,6 +408,7 @@
 
     @media (max-width: 580px) {
       nav { justify-content: center; margin-bottom: 14px; }
+      .filters button.map-tab-btn { margin-left: 0; }
     }
 
     @media (max-width: 480px) {
@@ -424,21 +441,21 @@
         <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
         <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
         <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
-        <button type="button" data-filter="stall" aria-pressed="false">Gian hàng đã đặt</button>
+        <button type="button" class="map-tab-btn" data-filter="stall" aria-pressed="false">Sơ đồ gian hàng</button>
       </div>
 
       <div id="shop-list" class="grid"></div>
 
-      <div id="so-do-khach" class="map-section" aria-label="Sơ đồ vị trí gian hàng">
+      <div id="so-do-khach" class="map-section" aria-label="Sơ đồ gian hàng đã chốt" hidden>
         <div class="map-head">
-          <h3>Sơ đồ vị trí các gian hàng</h3>
+          <h3>Sơ đồ các gian hàng đã chốt</h3>
           <span id="map-sync-status" class="map-status">Đang cập nhật sơ đồ...</span>
         </div>
 
         <div class="map-legend">
-          <span><i class="map-dot vip"></i> Khu VIP (Trống)</span>
-          <span><i class="map-dot std"></i> Khu Thường (Trống)</span>
-          <span><i class="map-dot booked"></i> Đã có lớp / CLB</span>
+          <span><i class="map-dot booked"></i> Đã chốt (hiện tên lớp / CLB)</span>
+          <span><i class="map-dot vip"></i> Khu VIP (chưa chốt)</span>
+          <span><i class="map-dot std"></i> Khu Thường (chưa chốt)</span>
         </div>
 
         <div class="map-scroll">
@@ -481,7 +498,7 @@
         </div>
 
         <div id="selected-stall-note" class="selected-stall-note">
-          Bấm vào một gian hàng trên sơ đồ hoặc một thẻ gian hàng bên trên để xem vị trí cụ thể.
+          Bấm vào một ô trên sơ đồ để xem vị trí và tên lớp / CLB.
         </div>
       </div>
     </section>
@@ -553,6 +570,7 @@
     const pages = document.querySelectorAll("[data-page]");
     const filters = document.querySelectorAll("[data-filter]");
     const shopList = document.getElementById("shop-list");
+    const mapSection = document.getElementById("so-do-khach");
     const productList = document.getElementById("product-list");
     const mapSyncStatus = document.getElementById("map-sync-status");
     const selectedStallNote = document.getElementById("selected-stall-note");
@@ -564,21 +582,8 @@
       return "Cột bên phải · Khu Thường";
     }
 
-    function getBookedStallCards() {
-      const allIds = [...LEFT_VIP, ...TOP_ALL, ...RIGHT_STD];
-      return allIds
-        .map(id => {
-          const info = sheetStalls[id];
-          if (!info || !info.className || info.status === "Trống") return null;
-          return {
-            id,
-            className: info.className,
-            type: info.type || (id.startsWith("V") ? "VIP" : "Thường"),
-            status: info.status,
-            zone: getZoneLabel(id)
-          };
-        })
-        .filter(Boolean);
+    function isConfirmedStall(info) {
+      return Boolean(info && info.className && String(info.className).trim() && info.status === "Đã chốt");
     }
 
     function focusStallOnMap(id) {
@@ -590,49 +595,37 @@
         status: "Trống",
         className: ""
       };
-      const holderText = info.className
-        ? `<strong>${info.className}</strong> (${info.status})`
-        : "Chưa có lớp/CLB đăng ký";
-      selectedStallNote.innerHTML = `Gian <strong>${id}</strong> (${info.type}) — Vị trí: <strong>${getZoneLabel(id)}</strong> · Đơn vị: ${holderText}.`;
-      document.getElementById("so-do-khach").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (isConfirmedStall(info)) {
+        selectedStallNote.innerHTML = `<strong>${info.className}</strong> — Gian <strong>${id}</strong> (${getZoneLabel(id)}).`;
+      } else {
+        selectedStallNote.innerHTML = `Gian <strong>${id}</strong> (${getZoneLabel(id)}) — Chưa chốt đơn vị.`;
+      }
     }
 
     function renderShops(filter = currentFilter) {
       currentFilter = filter;
+      const isMapMode = filter === "stall";
 
-      const shopCardsHtml = filter === "stall"
-        ? ""
-        : shops
-            .filter(shop => filter === "all" || shop.type === filter)
-            .map(shop => `
-              <a class="card" href="#${shop.id}">
-                <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
-                <div class="card-copy">
-                  <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
-                  <p>${shop.category}</p>
-                </div>
-              </a>
-            `).join("");
+      mapSection.hidden = !isMapMode;
+      shopList.hidden = isMapMode;
 
-      const bookedStalls = getBookedStallCards();
-      const stallCardsHtml = (filter === "all" || filter === "stall")
-        ? bookedStalls.map(stall => `
-            <button type="button" class="card" data-jump-stall="${stall.id}">
-              <div class="stall-card-thumb">${stall.id}</div>
-              <div class="card-copy">
-                <h3>${stall.id} · ${stall.className}</h3>
-                <p>Khu ${stall.type} · ${stall.zone}</p>
-              </div>
-            </button>
-          `).join("")
-        : "";
+      if (isMapMode) {
+        shopList.innerHTML = "";
+        renderGuestMap();
+        return;
+      }
 
-      const combined = shopCardsHtml + stallCardsHtml;
-      shopList.innerHTML = combined || `<p>Chưa có gian hàng nào trong mục này.</p>`;
-
-      shopList.querySelectorAll("[data-jump-stall]").forEach(btn => {
-        btn.addEventListener("click", () => focusStallOnMap(btn.dataset.jumpStall));
-      });
+      shopList.innerHTML = shops
+        .filter(shop => filter === "all" || shop.type === filter)
+        .map(shop => `
+          <a class="card" href="#${shop.id}">
+            <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
+            <div class="card-copy">
+              <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
+              <p>${shop.category}</p>
+            </div>
+          </a>
+        `).join("");
     }
 
     function renderGuestGroup(containerId, idList) {
@@ -648,12 +641,12 @@
           className: ""
         };
 
-        const hasHolder = Boolean(info.className) && info.status !== "Trống";
+        const confirmed = isConfirmedStall(info);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "guest-stall";
 
-        if (hasHolder) {
+        if (confirmed) {
           btn.classList.add("booked");
         } else {
           btn.classList.add(info.type === "VIP" ? "vip" : "std");
@@ -663,11 +656,10 @@
           btn.classList.add("highlighted");
         }
 
-        const subText = hasHolder ? info.className : "Trống";
-        btn.innerHTML = `
-          <span class="guest-stall-code">${id}</span>
-          <span class="guest-stall-sub">${subText}</span>
-        `;
+        btn.innerHTML = confirmed
+          ? `<span class="guest-stall-class">${info.className}</span>`
+          : `<span class="guest-stall-empty">${id}</span>`;
+
         btn.addEventListener("click", () => focusStallOnMap(id));
         container.appendChild(btn);
       });
@@ -685,13 +677,16 @@
         const data = await res.json();
         if (data.ok && data.stalls) {
           sheetStalls = data.stalls;
-          mapSyncStatus.textContent = "Đã đồng bộ sơ đồ mới nhất";
-          renderGuestMap();
-          renderShops(currentFilter);
+          mapSyncStatus.textContent = "Đã cập nhật danh sách chốt";
+          if (!mapSection.hidden) {
+            renderGuestMap();
+          }
         }
       } catch (err) {
-        mapSyncStatus.textContent = "Đang hiển thị sơ đồ mặc định";
-        renderGuestMap();
+        mapSyncStatus.textContent = "Chưa tải được dữ liệu mới";
+        if (!mapSection.hidden) {
+          renderGuestMap();
+        }
       }
     }
 
@@ -746,7 +741,6 @@
     });
 
     renderShops("all");
-    renderGuestMap();
     showPage();
     loadStallMapData();
     setInterval(loadStallMapData, 10000);
