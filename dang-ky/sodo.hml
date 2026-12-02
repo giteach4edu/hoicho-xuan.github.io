@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe2df">
+  <title>Sơ đồ & Đấu giá gian hàng | Hội chợ Xuân 2026</title>
+
+  <style>
+    :root {
+      --red: #a8222b;
+      --ink: #572b26;
+      --green: #346342;
+      --cream: #fff9f2;
+      --vip-bg: #fff200;
+      --std-bg: #ffffff;
+      --taken-bg: #e2e8f0;
+      --taken-text: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(160deg, #ffdadc, #fff3e9 75%);
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    .wrap {
+      width: min(1060px, calc(100% - 24px));
+      margin-inline: auto;
+      padding-bottom: 36px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin: 10px 0 18px;
+      padding: 12px clamp(14px, 3vw, 26px);
+      border: 2px solid white;
+      border-radius: 32px;
+      background: var(--cream);
+    }
+
+    nav a { color: var(--red); font-weight: 700; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    .panel {
+      padding: clamp(14px, 3vw, 24px);
+      border: 2px solid white;
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: 0 12px 32px #9d232220;
+    }
+
+    /* Thanh trạng thái giai đoạn đấu giá / chọn thường */
+    .phase-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: white;
+      border: 1.5px solid #f0cec4;
+    }
+
+    .phase-title { font-weight: 800; color: var(--red); font-size: 1.05rem; }
+    .phase-timer { font-weight: 800; color: var(--green); font-size: 0.98rem; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid #4b5563; display: inline-block; }
+    .dot.vip { background: var(--vip-bg); }
+    .dot.std { background: var(--std-bg); }
+    .dot.bidding { background: #fed7aa; border-color: #ea580c; }
+    .dot.taken { background: var(--taken-bg); border-color: #94a3b8; }
+
+    /* Sơ đồ mặt bằng */
+    .map-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+
+    .campus-board {
+      min-width: 820px;
+      background: #9ac341;
+      border: 3px solid #59771c;
+      border-radius: 16px;
+      padding: 14px;
+      color: #1f2937;
+    }
+
+    .campus-top-layout {
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 10px;
+    }
+
+    .landmark {
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid #4b5563;
+      border-radius: 6px;
+      padding: 6px;
+    }
+
+    .fence { background: #ffffff; height: 32px; margin-bottom: 8px; }
+    .buildings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .lotus-pond { background: #52d1b8; height: 50px; }
+    .multi-hall { background: #ffffff; height: 50px; border-radius: 12px; }
+    .garden { background: #f59e0b; font-size: 0.88rem; line-height: 1.25; }
+
+    .top-stalls-row {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
+      margin: 10px 0 14px;
+    }
+
+    .middle-layout {
+      display: grid;
+      grid-template-columns: 76px 1fr 76px 52px;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .center-yard {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px 0;
+    }
+
+    .size-oval {
+      background: #ffffff;
+      border: 2px solid #4b5563;
+      border-radius: 999px;
+      padding: 10px 24px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .zone-labels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .zone-badge {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 1.5px solid #4b5563;
+      text-align: center;
+    }
+    .zone-badge.vip { background: var(--vip-bg); }
+    .zone-badge.std { background: #ffffff; }
+
+    .school-crest {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: white; border: 3px solid var(--red);
+      display: grid; place-items: center;
+      font-size: 0.62rem; font-weight: 900; color: var(--red);
+      text-align: center; line-height: 1.1;
+    }
+
+    .stage-box {
+      width: 82%; background: #ffffff; border: 1.5px solid #4b5563;
+      border-radius: 6px; padding: 10px; text-align: center; font-weight: 800;
+    }
+
+    .lawn { background: #a3e635; font-size: 0.85rem; }
+
+    /* Ô gian hàng hiển thị cả mã + lớp đang giữ/giá */
+    .stall-btn {
+      appearance: none;
+      border: 1.5px solid #374151;
+      border-radius: 5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      line-height: 1.1;
+      transition: transform 0.1s ease;
+    }
+
+    .top-stalls-row .stall-btn { height: 54px; }
+    .side-column .stall-btn { height: 34px; width: 100%; }
+
+    .stall-code { font-weight: 900; font-size: 0.74rem; }
+    .stall-sub { font-size: 0.62rem; font-weight: 700; opacity: 0.9; }
+
+    .stall-btn.vip { background: var(--vip-bg); color: #1f2937; }
+    .stall-btn.std { background: var(--std-bg); color: #1f2937; }
+    .stall-btn.bidding { background: #fed7aa; border-color: #c2410c; color: #7c2d12; }
+    .stall-btn.taken { background: var(--taken-bg); border-color: #94a3b8; color: var(--taken-text); }
+
+    .stall-btn:hover { transform: scale(1.07); z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    .stall-btn.selected {
+      background: var(--red) !important;
+      color: white !important;
+      border-color: #450a0a !important;
+      transform: scale(1.07);
+    }
+
+    /* Khu vực tương tác đặt giá / chọn gian bên dưới */
+    .action-box {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: white;
+      border: 2px solid #f0cec4;
+    }
+
+    .action-box h3 { margin: 0 0 6px; color: var(--red); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #d6c5c0;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .button {
+      padding: 10px 20px;
+      border: 2px solid var(--red);
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .button:disabled {
+      background: #e5d9d5;
+      border-color: #e5d9d5;
+      color: #645450;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .feedback.ok { color: var(--green); }
+    .feedback.err { color: #dc2626; }
+  </style>
+</head>
+
+<body>
+  <header class="wrap">
+    <nav aria-label="Điều hướng chính">
+      <a href="../index.html">🌸 Hội chợ Xuân 2026</a>
+      <a href="./dangky.html">← Quay lại quy định</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <!-- Thanh báo giai đoạn hiện tại -->
+      <div class="phase-banner">
+        <div id="phase-title" class="phase-title">⏳ Đang kết nối máy chủ dữ liệu...</div>
+        <div id="phase-timer" class="phase-timer"></div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><i class="dot vip"></i> VIP trống (Khởi điểm 70k)</span>
+        <span class="legend-item"><i class="dot bidding"></i> VIP đang đấu giá</span>
+        <span class="legend-item"><i class="dot std"></i> Thường trống (50k - Không đấu giá)</span>
+        <span class="legend-item"><i class="dot taken"></i> Đã chốt</span>
+      </div>
+
+      <!-- Sơ đồ sân trường -->
+      <div class="map-scroll">
+        <div class="campus-board">
+          <div class="campus-top-layout">
+            <div>
+              <div class="landmark fence">Hàng rào</div>
+              <div class="buildings-row">
+                <div class="landmark lotus-pond">Hồ sen</div>
+                <div class="landmark multi-hall">Nhà đa năng</div>
+              </div>
+            </div>
+            <div class="landmark garden">Vườn<br>trải<br>nghiệm</div>
+          </div>
+
+          <div id="top-stalls" class="top-stalls-row"></div>
+
+          <div class="middle-layout">
+            <div id="left-stalls" class="side-column"></div>
+
+            <div class="center-yard">
+              <div class="size-oval">
+                Kích thước mỗi gian hàng: 2m × 3m.<br>
+                Bề ngang 2m, chiều sâu 3m.
+              </div>
+
+              <div class="zone-labels">
+                <div class="zone-badge vip">Khu vực VIP<br><small>Đấu giá từ 70.000đ</small></div>
+                <div class="school-crest">THPT<br>BÙI HỮU<br>NGHĨA</div>
+                <div class="zone-badge std">Khu vực thường<br><small>Cố định 50.000đ</small></div>
+              </div>
+
+              <div class="stage-box">Khu vực sân khấu</div>
+            </div>
+
+            <div id="right-stalls" class="side-column"></div>
+            <div class="landmark lawn">Bãi cỏ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hộp tương tác khi bấm vào 1 ô -->
+      <div id="action-box" class="action-box">
+        <div id="stall-detail">
+          <h3>👆 Bấm vào một ô gian hàng trên sơ đồ để xem chi tiết & đăng ký</h3>
+          <p style="margin:0;">Dữ liệu tự động cập nhật mỗi 5 giây để bạn theo dõi giá đấu giá mới nhất.</p>
+        </div>
+
+        <form id="booking-form" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-class">Tên lớp / CLB *</label>
+              <input id="input-class" type="text" placeholder="Ví dụ: 12A1 hoặc CLB Nhạc" required>
+            </div>
+
+            <div class="field">
+              <label for="input-phone">SĐT đại diện liên hệ *</label>
+              <input id="input-phone" type="tel" placeholder="Ví dụ: 0912345678" required>
+            </div>
+
+            <div class="field" id="bid-field">
+              <label for="input-price">Mức giá đặt đấu giá (VNĐ) *</label>
+              <input id="input-price" type="number" step="5000" min="70000">
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <button id="submit-btn" class="button" type="submit">Xác nhận</button>
+          </div>
+        </form>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxh57t8G9DK2jMTTQU_77a9LdHj0nT1X_vfqMJ1HFAbLiJh01WFzGJuVRPGB8gGoPA/exec";
+
+    const LEFT_VIP = ["V01","V02","V03","V04","V05","V06","V07","V08","V09","V10"];
+    const TOP_ALL = [
+      "V11","V12","V13","V14","V15","V16","V17","V18",
+      "T01","T02","T03","T04","T05","T06","T07","T08"
+    ];
+    const RIGHT_STD = ["T09","T10","T11","T12","T13","T14","T15","T16","T17","T18","T19"];
+
+    let serverData = null;
+    let selectedId = null;
+
+    const phaseTitleEl = document.getElementById("phase-title");
+    const phaseTimerEl = document.getElementById("phase-timer");
+    const stallDetailEl = document.getElementById("stall-detail");
+    const bookingForm = document.getElementById("booking-form");
+    const bidField = document.getElementById("bid-field");
+    const inputPrice = document.getElementById("input-price");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedbackEl = document.getElementById("feedback");
+
+    function formatMoney(num) {
+      return Number(num).toLocaleString("vi-VN") + "đ";
+    }
+
+    function formatCountdown(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+    }
+
+    function getPhase() {
+      if (!serverData) return "LOADING";
+      const now = Date.now();
+      if (now < serverData.auctionStart) return "BEFORE_AUCTION";
+      if (now >= serverData.auctionStart && now < serverData.auctionEnd) return "AUCTION_VIP";
+      return "OPEN_STANDARD";
+    }
+
+    function updatePhaseBanner() {
+      const phase = getPhase();
+      const now = Date.now();
+
+      if (phase === "BEFORE_AUCTION") {
+        phaseTitleEl.textContent = "🔒 Chưa đến giờ mở đấu giá gian VIP";
+        phaseTimerEl.textContent = `Bắt đầu sau: ${formatCountdown(serverData.auctionStart - now)}`;
+      } else if (phase === "AUCTION_VIP") {
+        phaseTitleEl.textContent = "🔥 ĐANG ĐẤU GIÁ KHU VỰC VIP (Gian Thường mở sau khi hết giờ)";
+        phaseTimerEl.textContent = `Còn lại: ${formatCountdown(serverData.auctionEnd - now)}`;
+      } else if (phase === "OPEN_STANDARD") {
+        phaseTitleEl.textContent = "🟢 Đã kết thúc đấu giá VIP — Đang mở chọn nhanh Khu vực Thường!";
+        phaseTimerEl.textContent = "Ai chọn trước được trước";
+      }
+    }
+
+    function renderBoard() {
+      if (!serverData) return;
+      renderGroup("left-stalls", LEFT_VIP);
+      renderGroup("top-stalls", TOP_ALL);
+      renderGroup("right-stalls", RIGHT_STD);
+      if (selectedId) showStallDetail(selectedId);
+    }
+
+    function renderGroup(containerId, idList) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      idList.forEach((id) => {
+        const info = serverData.stalls[id] || {
+          id,
+          type: id.startsWith("V") ? "VIP" : "THUONG",
+          status: "TRONG",
+          className: "",
+          price: id.startsWith("V") ? 70000 : 50000
+        };
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stall-btn";
+
+        if (info.status === "DA_CHOT") {
+          btn.classList.add("taken");
+        } else if (info.status === "DANG_DAU_GIA") {
+          btn.classList.add("bidding");
+        } else {
+          btn.classList.add(info.type === "VIP" ? "vip" : "std");
+        }
+
+        if (selectedId === id) btn.classList.add("selected");
+
+        let subText = info.type === "VIP" ? "70k" : "50k";
+        if (info.status === "DANG_DAU_GIA") {
+          subText = `${info.className}·${info.price / 1000}k`;
+        } else if (info.status === "DA_CHOT") {
+          subText = info.className || "Đã chốt";
+        }
+
+        btn.innerHTML = `<span class="stall-code">${id}</span><span class="stall-sub">${subText}</span>`;
+        btn.addEventListener("click", () => {
+          selectedId = id;
+          feedbackEl.textContent = "";
+          renderBoard();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function showStallDetail(id) {
+      const info = serverData.stalls[id];
+      const phase = getPhase();
+      const isVip = info.type === "VIP";
+
+      // 1. Gian đã chốt xong
+      if (info.status === "DA_CHOT") {
+        stallDetailEl.innerHTML = `
+          <h3>🔒 Gian ${id} (${isVip ? "Khu VIP" : "Khu Thường"}) — ĐÃ CHỐT</h3>
+          <p style="margin:0;">Thuộc về: <strong>${info.className}</strong> · Giá chốt: <strong>${formatMoney(info.price)}</strong></p>
+        `;
+        bookingForm.hidden = true;
+        return;
+      }
+
+      // 2. Gian VIP
+      if (isVip) {
+        const hasBidder = info.status === "DANG_DAU_GIA";
+        const minBid = hasBidder ? info.price + 5000 : 70000;
+
+        stallDetailEl.innerHTML = `
+          <h3>⭐ Gian ${id} — Khu vực VIP (Đấu giá)</h3>
+          <p style="margin:0;">
+            ${hasBidder
+              ? `Đang dẫn đầu: <strong>${info.className}</strong> với mức <strong>${formatMoney(info.price)}</strong>. Giá đặt tiếp theo tối thiểu: <strong>${formatMoney(minBid)}</strong>.`
+              : `Chưa có lớp đặt giá. Giá khởi điểm: <strong>70.000đ</strong> (bước giá tối thiểu 5.000đ).`}
+          </p>
+        `;
+
+        if (phase === "AUCTION_VIP") {
+          bookingForm.hidden = false;
+          bidField.hidden = false;
+          inputPrice.min = minBid;
+          if (!inputPrice.value || Number(inputPrice.value) < minBid) {
+            inputPrice.value = minBid;
+          }
+          submitBtn.textContent = `Đặt giá đấu giá gian ${id}`;
+        } else {
+          bookingForm.hidden = true;
+        }
+        return;
+      }
+
+      // 3. Gian Thường
+      stallDetailEl.innerHTML = `
+        <h3>🏠 Gian ${id} — Khu vực Thường (Không đấu giá · Cố định 50.000đ)</h3>
+        <p style="margin:0;">
+          ${phase === "OPEN_STANDARD"
+            ? "Gian đang trống! Điền tên lớp bên dưới để chốt nhanh vị trí này."
+            : "Gian Thường sẽ mở đăng ký ngay sau khi kết thúc 1 tiếng đấu giá gian VIP."}
+        </p>
+      `;
+
+      if (phase === "OPEN_STANDARD") {
+        bookingForm.hidden = false;
+        bidField.hidden = true;
+        submitBtn.textContent = `Chốt nhanh gian ${id} (50.000đ)`;
+      } else {
+        bookingForm.hidden = true;
+      }
+    }
+
+    // Gửi lệnh lên máy chủ Google Apps Script
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedId) return;
+
+      const className = document.getElementById("input-class").value.trim();
+      const phone = document.getElementById("input-phone").value.trim();
+      const bidPrice = Number(inputPrice.value);
+
+      submitBtn.disabled = true;
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "⏳ Đang gửi yêu cầu lên máy chủ...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ stallId: selectedId, className, phone, bidPrice })
+        });
+        const result = await res.json();
+
+        feedbackEl.className = result.ok ? "feedback ok" : "feedback err";
+        feedbackEl.textContent = result.message;
+
+        await fetchBoardData();
+      } catch (err) {
+        feedbackEl.className = "feedback err";
+        feedbackEl.textContent = "❌ Lỗi kết nối máy chủ, vui lòng thử lại!";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function fetchBoardData() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.ok) {
+          serverData = data;
+          updatePhaseBanner();
+          renderBoard();
+        }
+      } catch (err) {
+        phaseTitleEl.textContent = "⚠️ Không tải được dữ liệu từ máy chủ (kiểm tra lại API_URL)";
+      }
+    }
+
+    fetchBoardData();
+    setInterval(updatePhaseBanner, 1000);
+    setInterval(fetchBoardData, 5000); // Tự động đồng bộ giá & ô trống mỗi 5 giây
+  </script>
+</body>
+</html>
