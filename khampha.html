@@ -13,6 +13,10 @@
       --green: #346342;
       --cream: #fff9f2;
       --line: #f0cec4;
+      --vip-bg: #fff200;
+      --std-bg: #ffffff;
+      --taken-bg: #e2e8f0;
+      --taken-text: #475569;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -104,11 +108,31 @@
     .card { display: block; color: inherit; text-decoration: none; }
     .card:hover { border-color: var(--red); }
 
+    button.card {
+      width: 100%;
+      padding: 0;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
     .card img, .product img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+    }
+
+    .stall-card-thumb {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #fff3c4, #ffe4e6);
+      color: var(--red);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
     }
 
     .card-copy { padding: 12px 14px; }
@@ -126,6 +150,227 @@
     }
 
     .sold { background: #eee4df; color: #594344; }
+
+    /* Sơ đồ vị trí gian hàng cho khách tham quan */
+    .map-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .map-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+    }
+
+    .map-head h3 {
+      color: var(--red);
+      font-size: 1.25rem;
+    }
+
+    .map-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #374151;
+      display: inline-block;
+    }
+
+    .map-dot.vip { background: var(--vip-bg); }
+    .map-dot.std { background: var(--std-bg); }
+    .map-dot.booked { background: var(--taken-bg); border-color: #64748b; }
+
+    .map-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .campus-board {
+      min-width: 760px;
+      background: #9ac341;
+      border: 3px solid #59771c;
+      border-radius: 16px;
+      padding: 12px;
+      color: #1f2937;
+    }
+
+    .campus-top-layout {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: 8px;
+    }
+
+    .landmark {
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid #4b5563;
+      border-radius: 6px;
+      padding: 5px;
+    }
+
+    .fence { background: #ffffff; height: 28px; margin-bottom: 6px; }
+    .buildings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .lotus-pond { background: #52d1b8; height: 42px; }
+    .multi-hall { background: #ffffff; height: 42px; border-radius: 10px; }
+    .garden { background: #f59e0b; font-size: 0.82rem; line-height: 1.2; }
+
+    .top-stalls-row {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
+      margin: 8px 0 12px;
+    }
+
+    .middle-layout {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px 48px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .center-yard {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 0;
+    }
+
+    .size-oval {
+      background: #ffffff;
+      border: 2px solid #4b5563;
+      border-radius: 999px;
+      padding: 8px 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .zone-labels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .zone-badge {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      border: 1.5px solid #4b5563;
+      text-align: center;
+    }
+
+    .zone-badge.vip { background: var(--vip-bg); }
+    .zone-badge.std { background: #ffffff; }
+
+    .school-crest {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: white;
+      border: 2.5px solid var(--red);
+      display: grid;
+      place-items: center;
+      font-size: 0.58rem;
+      font-weight: 900;
+      color: var(--red);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .stage-box {
+      width: 82%;
+      background: #ffffff;
+      border: 1.5px solid #4b5563;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .lawn { background: #a3e635; font-size: 0.82rem; }
+
+    .guest-stall {
+      appearance: none;
+      border: 1.5px solid #374151;
+      border-radius: 5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      line-height: 1.1;
+      transition: transform 0.12s ease;
+    }
+
+    .top-stalls-row .guest-stall { height: 50px; }
+    .side-column .guest-stall { height: 32px; width: 100%; }
+
+    .guest-stall-code { font-weight: 900; font-size: 0.72rem; }
+    .guest-stall-sub { font-size: 0.6rem; font-weight: 700; }
+
+    .guest-stall.vip { background: var(--vip-bg); color: #1f2937; }
+    .guest-stall.std { background: var(--std-bg); color: #1f2937; }
+    .guest-stall.booked { background: var(--taken-bg); border-color: #64748b; color: var(--taken-text); }
+
+    .guest-stall:hover { transform: scale(1.06); z-index: 2; }
+    .guest-stall.highlighted {
+      background: var(--red) !important;
+      color: #ffffff !important;
+      border-color: #450a0a !important;
+      transform: scale(1.08);
+      z-index: 3;
+    }
+
+    .selected-stall-note {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
 
     :focus-visible {
       outline: 3px solid var(--green);
@@ -179,9 +424,66 @@
         <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
         <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
         <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
+        <button type="button" data-filter="stall" aria-pressed="false">Gian hàng đã đặt</button>
       </div>
 
       <div id="shop-list" class="grid"></div>
+
+      <div id="so-do-khach" class="map-section" aria-label="Sơ đồ vị trí gian hàng">
+        <div class="map-head">
+          <h3>Sơ đồ vị trí các gian hàng</h3>
+          <span id="map-sync-status" class="map-status">Đang cập nhật sơ đồ...</span>
+        </div>
+
+        <div class="map-legend">
+          <span><i class="map-dot vip"></i> Khu VIP (Trống)</span>
+          <span><i class="map-dot std"></i> Khu Thường (Trống)</span>
+          <span><i class="map-dot booked"></i> Đã có lớp / CLB</span>
+        </div>
+
+        <div class="map-scroll">
+          <div class="campus-board">
+            <div class="campus-top-layout">
+              <div>
+                <div class="landmark fence">Hàng rào</div>
+                <div class="buildings-row">
+                  <div class="landmark lotus-pond">Hồ sen</div>
+                  <div class="landmark multi-hall">Nhà đa năng</div>
+                </div>
+              </div>
+              <div class="landmark garden">Vườn<br>trải<br>nghiệm</div>
+            </div>
+
+            <div id="guest-top-stalls" class="top-stalls-row"></div>
+
+            <div class="middle-layout">
+              <div id="guest-left-stalls" class="side-column"></div>
+
+              <div class="center-yard">
+                <div class="size-oval">
+                  Kích thước mỗi gian hàng: 2m × 3m.<br>
+                  Bề ngang 2m, chiều sâu 3m.
+                </div>
+
+                <div class="zone-labels">
+                  <div class="zone-badge vip">Khu vực VIP<br><small>Khu đấu giá</small></div>
+                  <div class="school-crest">THPT<br>BÙI HỮU<br>NGHĨA</div>
+                  <div class="zone-badge std">Khu vực thường<br><small>Khu cố định</small></div>
+                </div>
+
+                <div class="stage-box">Khu vực sân khấu</div>
+              </div>
+
+              <div id="guest-right-stalls" class="side-column"></div>
+              <div class="landmark lawn">Bãi cỏ</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="selected-stall-note" class="selected-stall-note">
+          Bấm vào một gian hàng trên sơ đồ hoặc một thẻ gian hàng bên trên để xem vị trí cụ thể.
+        </div>
+      </div>
     </section>
 
     <section id="chi-tiet" class="panel" data-page hidden>
@@ -198,6 +500,15 @@
   </footer>
 
   <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxh57t8G9DK2jMTTQU_77a9LdHj0nT1X_vfqMJ1HFAbLiJh01WFzGJuVRPGB8gGoPA/exec";
+
+    const LEFT_VIP = ["V01","V02","V03","V04","V05","V06","V07","V08","V09","V10"];
+    const TOP_ALL = [
+      "V11","V12","V13","V14","V15","V16","V17","V18",
+      "T01","T02","T03","T04","T05","T06","T07","T08"
+    ];
+    const RIGHT_STD = ["T09","T10","T11","T12","T13","T14","T15","T16","T17","T18","T19"];
+
     // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số thứ tự ảnh.
     const shops = [
       {
@@ -235,24 +546,153 @@
       }
     ];
 
+    let sheetStalls = {};
+    let currentFilter = "all";
+    let highlightedStallId = null;
+
     const pages = document.querySelectorAll("[data-page]");
     const filters = document.querySelectorAll("[data-filter]");
     const shopList = document.getElementById("shop-list");
     const productList = document.getElementById("product-list");
+    const mapSyncStatus = document.getElementById("map-sync-status");
+    const selectedStallNote = document.getElementById("selected-stall-note");
     const money = new Intl.NumberFormat("vi-VN");
 
-    function renderShops(filter) {
-      shopList.innerHTML = shops
-        .filter(shop => filter === "all" || shop.type === filter)
-        .map(shop => `
-          <a class="card" href="#${shop.id}">
-            <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
-            <div class="card-copy">
-              <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
-              <p>${shop.category}</p>
-            </div>
-          </a>
-        `).join("");
+    function getZoneLabel(id) {
+      if (LEFT_VIP.includes(id)) return "Cột bên trái · Khu VIP";
+      if (TOP_ALL.includes(id)) return id.startsWith("V") ? "Hàng trên · Khu VIP" : "Hàng trên · Khu Thường";
+      return "Cột bên phải · Khu Thường";
+    }
+
+    function getBookedStallCards() {
+      const allIds = [...LEFT_VIP, ...TOP_ALL, ...RIGHT_STD];
+      return allIds
+        .map(id => {
+          const info = sheetStalls[id];
+          if (!info || !info.className || info.status === "Trống") return null;
+          return {
+            id,
+            className: info.className,
+            type: info.type || (id.startsWith("V") ? "VIP" : "Thường"),
+            status: info.status,
+            zone: getZoneLabel(id)
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function focusStallOnMap(id) {
+      highlightedStallId = id;
+      renderGuestMap();
+      const info = sheetStalls[id] || {
+        id,
+        type: id.startsWith("V") ? "VIP" : "Thường",
+        status: "Trống",
+        className: ""
+      };
+      const holderText = info.className
+        ? `<strong>${info.className}</strong> (${info.status})`
+        : "Chưa có lớp/CLB đăng ký";
+      selectedStallNote.innerHTML = `Gian <strong>${id}</strong> (${info.type}) — Vị trí: <strong>${getZoneLabel(id)}</strong> · Đơn vị: ${holderText}.`;
+      document.getElementById("so-do-khach").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderShops(filter = currentFilter) {
+      currentFilter = filter;
+
+      const shopCardsHtml = filter === "stall"
+        ? ""
+        : shops
+            .filter(shop => filter === "all" || shop.type === filter)
+            .map(shop => `
+              <a class="card" href="#${shop.id}">
+                <img src="./assets/mon-${shop.products[0][4]}.webp" alt="">
+                <div class="card-copy">
+                  <h3><span aria-hidden="true">${shop.icon}</span> ${shop.name}</h3>
+                  <p>${shop.category}</p>
+                </div>
+              </a>
+            `).join("");
+
+      const bookedStalls = getBookedStallCards();
+      const stallCardsHtml = (filter === "all" || filter === "stall")
+        ? bookedStalls.map(stall => `
+            <button type="button" class="card" data-jump-stall="${stall.id}">
+              <div class="stall-card-thumb">${stall.id}</div>
+              <div class="card-copy">
+                <h3>${stall.id} · ${stall.className}</h3>
+                <p>Khu ${stall.type} · ${stall.zone}</p>
+              </div>
+            </button>
+          `).join("")
+        : "";
+
+      const combined = shopCardsHtml + stallCardsHtml;
+      shopList.innerHTML = combined || `<p>Chưa có gian hàng nào trong mục này.</p>`;
+
+      shopList.querySelectorAll("[data-jump-stall]").forEach(btn => {
+        btn.addEventListener("click", () => focusStallOnMap(btn.dataset.jumpStall));
+      });
+    }
+
+    function renderGuestGroup(containerId, idList) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      idList.forEach(id => {
+        const isVipDefault = id.startsWith("V");
+        const info = sheetStalls[id] || {
+          id,
+          type: isVipDefault ? "VIP" : "Thường",
+          status: "Trống",
+          className: ""
+        };
+
+        const hasHolder = Boolean(info.className) && info.status !== "Trống";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "guest-stall";
+
+        if (hasHolder) {
+          btn.classList.add("booked");
+        } else {
+          btn.classList.add(info.type === "VIP" ? "vip" : "std");
+        }
+
+        if (highlightedStallId === id) {
+          btn.classList.add("highlighted");
+        }
+
+        const subText = hasHolder ? info.className : "Trống";
+        btn.innerHTML = `
+          <span class="guest-stall-code">${id}</span>
+          <span class="guest-stall-sub">${subText}</span>
+        `;
+        btn.addEventListener("click", () => focusStallOnMap(id));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGuestMap() {
+      renderGuestGroup("guest-left-stalls", LEFT_VIP);
+      renderGuestGroup("guest-top-stalls", TOP_ALL);
+      renderGuestGroup("guest-right-stalls", RIGHT_STD);
+    }
+
+    async function loadStallMapData() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.ok && data.stalls) {
+          sheetStalls = data.stalls;
+          mapSyncStatus.textContent = "Đã đồng bộ sơ đồ mới nhất";
+          renderGuestMap();
+          renderShops(currentFilter);
+        }
+      } catch (err) {
+        mapSyncStatus.textContent = "Đang hiển thị sơ đồ mặc định";
+        renderGuestMap();
+      }
     }
 
     function renderProducts(shop) {
@@ -306,7 +746,10 @@
     });
 
     renderShops("all");
+    renderGuestMap();
     showPage();
+    loadStallMapData();
+    setInterval(loadStallMapData, 10000);
     window.addEventListener("hashchange", () => showPage(true));
   </script>
 </body>
