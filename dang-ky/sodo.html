@@ -18,7 +18,7 @@
       --taken-text: #64748b;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
     body {
@@ -394,7 +394,7 @@
     </section>
   </main>
 
- <script>
+  <script>
     // =========================================================================
     // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
     // =========================================================================
@@ -415,9 +415,18 @@
     const stallDetailEl = document.getElementById("stall-detail");
     const bookingForm = document.getElementById("booking-form");
     const bidField = document.getElementById("bid-field");
+    const inputClass = document.getElementById("input-class");
+    const inputPhone = document.getElementById("input-phone");
     const inputPrice = document.getElementById("input-price");
     const submitBtn = document.getElementById("submit-btn");
     const feedbackEl = document.getElementById("feedback");
+
+    function clearFormInputs() {
+      inputClass.value = "";
+      inputPhone.value = "";
+      inputPrice.value = "";
+      delete inputPrice.dataset.stallId;
+    }
 
     function formatMoney(num) {
       return Number(num).toLocaleString("vi-VN") + "đ";
@@ -502,8 +511,12 @@
 
         btn.innerHTML = `<span class="stall-code">${id}</span><span class="stall-sub">${subText}</span>`;
         btn.addEventListener("click", () => {
+          const isSwitchingStall = selectedId !== id;
           selectedId = id;
           feedbackEl.textContent = "";
+          if (isSwitchingStall) {
+            clearFormInputs();
+          }
           renderBoard();
         });
 
@@ -543,8 +556,9 @@
           bookingForm.hidden = false;
           bidField.hidden = false;
           inputPrice.min = minBid;
-          if (!inputPrice.value || Number(inputPrice.value) < minBid) {
+          if (!inputPrice.value || Number(inputPrice.value) < minBid || inputPrice.dataset.stallId !== id) {
             inputPrice.value = minBid;
+            inputPrice.dataset.stallId = id;
           }
           submitBtn.textContent = `Đặt giá đấu giá gian ${id}`;
         } else if (phase === "OPEN_STANDARD" && info.status === "Trống" && !hasBidder) {
@@ -595,8 +609,8 @@
 
       const info = serverData?.stalls?.[selectedId];
       const phase = getPhase();
-      const className = document.getElementById("input-class").value.trim();
-      const phone = document.getElementById("input-phone").value.trim();
+      const className = inputClass.value.trim();
+      const phone = inputPhone.value.trim();
       const isBuyOpenVip = info?.type === "VIP" && phase === "OPEN_STANDARD" && info?.status === "Trống";
       const bidPrice = isBuyOpenVip ? 70000 : Number(inputPrice.value);
 
@@ -613,6 +627,10 @@
 
         feedbackEl.className = result.ok ? "feedback ok" : "feedback err";
         feedbackEl.textContent = result.message;
+
+        if (result.ok) {
+          clearFormInputs();
+        }
 
         await fetchBoardData();
       } catch (err) {
