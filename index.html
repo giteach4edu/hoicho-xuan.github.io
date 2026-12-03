@@ -301,16 +301,32 @@ nav a.nav-button:focus-visible {
   background: #ffe8e3;
 }
 
-#trang-chu .hero-actions .hero-register {
-  justify-self: start;
-  width: auto;
-  padding-inline: 16px;
-}
-    #trang-chu .hero-actions .hero-action-row .cta {
+/* Hai nút hàng trên cao và rõ hơn một chút */
+#trang-chu .hero-actions .hero-action-row .cta {
+  min-height: 48px;
+  padding: 9px 5px;
+  font-size: clamp(13px, 1.5vw, 14px);
+  font-weight: 650;
   white-space: nowrap;
-  font-size: 13px;
-  padding-inline: 5px;
   gap: 4px;
+}
+
+/* Nút Góc thương mại nằm giữa hai nút phía trên */
+#trang-chu .hero-actions .hero-register {
+  justify-self: center;
+  width: auto;
+  min-width: 168px;
+  min-height: 48px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Thu nhỏ dòng Bản thử nghiệm · Dữ liệu minh họa */
+#trang-chu .trial-note {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.4;
 }
     .hero-register {
   cursor: pointer;
