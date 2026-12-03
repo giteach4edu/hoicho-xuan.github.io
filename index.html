@@ -236,6 +236,31 @@
 
       h1 { font-size: clamp(1.85rem, 7vw, 2.7rem); }
     }
+    nav a.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #efc5c2;
+  border-radius: 999px;
+  background: #fff6f2;
+  color: #a8222b;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a.nav-button:hover {
+  background: #ffe4df;
+  border-color: #a8222b;
+}
+
+nav a.nav-button:focus-visible {
+  outline: 2px solid #a8222b;
+  outline-offset: 3px;
+}
   </style>
 </head>
 
@@ -257,8 +282,13 @@
         Hội chợ Xuân 2026
       </a>
       <div class="menu">
-        <a href="#gioi-thieu">Giới thiệu</a>
-        <a href="#quy-dinh">Quy định chung</a>
+<a class="nav-button" href="#gioi-thieu">
+  <span aria-hidden="true">🌸</span> Giới thiệu
+</a>
+
+<a class="nav-button" href="#quy-dinh">
+  <span aria-hidden="true">📋</span> Quy định chung
+</a>
       </div>
     </nav>
   </header>
