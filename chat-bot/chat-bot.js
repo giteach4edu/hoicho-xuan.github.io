@@ -28,7 +28,8 @@
     <button type="button" class="fair-chat-launch"
             aria-label="Hỏi nhanh Hội chợ Xuân"
             aria-controls="fair-chat-panel" aria-expanded="false">
-      💬
+      <span aria-hidden="true">⚡</span>
+<span>Hỏi nhanh</span>
     </button>
   `;
 
