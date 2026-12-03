@@ -261,6 +261,51 @@ nav a.nav-button:focus-visible {
   outline: 2px solid #a8222b;
   outline-offset: 3px;
 }
+    #trang-chu .hero-copy {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#trang-chu .hero-actions {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  max-width: 370px;
+}
+
+#trang-chu .hero-action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#trang-chu .hero-actions .cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 7px 8px;
+  font: 600 13px/1.25 "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+}
+
+#trang-chu .hero-action-row button {
+  background: #fff6ee;
+  border-color: #e0a8a8;
+  cursor: pointer;
+}
+
+#trang-chu .hero-action-row button:hover {
+  background: #ffe8e3;
+}
+
+#trang-chu .hero-actions .hero-register {
+  justify-self: start;
+  width: auto;
+  padding-inline: 16px;
+}
   </style>
 </head>
 
@@ -300,13 +345,14 @@ nav a.nav-button:focus-visible {
         <p class="welcome">Chào mừng các bạn đến với</p>
         <h1 tabindex="-1">Hội chợ Xuân <span>2026</span></h1>
 
-        <div class="hero-actions">
+     <div class="hero-actions">
   <div class="hero-action-row">
     <a class="cta" href="./khampha.html">Khám phá gian hàng</a>
 
-    <button type="button" class="cta cta-outline"
+    <button class="cta cta-outline" type="button"
             onclick="document.getElementById('fair-dialog').showModal()">
-      <span aria-hidden="true">📣</span> Thông tin hội chợ
+      <span aria-hidden="true">🏮</span>
+      <span>Thông tin hội chợ</span>
     </button>
   </div>
 
