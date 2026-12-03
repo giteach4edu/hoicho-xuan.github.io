@@ -1,0 +1,112 @@
+.fair-chat {
+  position: fixed;
+  z-index: 20;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.fair-chat [hidden] {
+  display: none !important;
+}
+
+.fair-chat button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.fair-chat-panel {
+  width: min(360px, calc(100vw - 28px));
+  max-height: calc(100vh - 90px);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  border: 1px solid #efc5bd;
+  border-radius: 20px;
+  background: #fff9ef;
+  box-shadow: 0 10px 32px #572b2633;
+  color: #572b26;
+}
+
+.fair-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #a8222b;
+  color: white;
+}
+
+.fair-chat-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.fair-chat-header .fair-chat-close {
+  min-width: 38px;
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+}
+
+.fair-chat-body {
+  padding: 12px;
+}
+
+.fair-chat-body p,
+.fair-chat-answer {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fde7da;
+}
+
+.fair-chat-options {
+  display: grid;
+  gap: 7px;
+}
+
+.fair-chat-options button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #eab5ae;
+  border-radius: 12px;
+  background: #fffaf3;
+  color: #a8222b;
+  text-align: left;
+  font-weight: 700;
+}
+
+.fair-chat-options button:hover {
+  background: #ffebe1;
+}
+
+.fair-chat-answer {
+  margin: 10px 0 0;
+}
+
+.fair-chat-answer a {
+  display: block;
+  color: #a8222b;
+}
+
+.fair-chat-answer a + a {
+  margin-top: 6px;
+}
+
+.fair-chat .fair-chat-launch {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #a8222b;
+  color: white;
+  font-size: 1.35rem;
+  box-shadow: 0 5px 18px #572b2633;
+}
