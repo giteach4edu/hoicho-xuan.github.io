@@ -406,6 +406,26 @@
     @media (max-width: 480px) {
       #product-list { grid-template-columns: 1fr; }
     }
+    .stall-map {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+.stall-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stall-map figcaption {
+  padding: 8px 12px;
+  color: #73514c;
+  text-align: center;
+  font-size: .8rem;
+}
   </style>
 </head>
 
@@ -440,17 +460,23 @@
       </section>
 
       <div class="filters" role="group" aria-label="Lọc gian hàng">
-        <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-        <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
-        <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
-        <section id="so-do-khach" class="map-section"
-         aria-label="Vị trí các gian hàng" hidden>
-  <figure class="stall-map">
-    <img src="./vi-tri-cac-gian-hang/so-do-mau.png"
-         alt="Sơ đồ mẫu có lối vào, sân khấu và bốn gian hàng minh họa.">
-    <figcaption>Đây là sơ đồ gian hàng mẫu</figcaption>
-  </figure>
-</section>
+        <button type="button" data-filter="all" aria-pressed="true">
+          Tất cả
+        </button>
+
+        <button type="button" data-filter="class" aria-pressed="false">
+          Các lớp
+        </button>
+
+        <button type="button" data-filter="club" aria-pressed="false">
+          Câu lạc bộ
+        </button>
+
+        <button type="button" class="map-tab-btn"
+                data-filter="stall" aria-pressed="false">
+          Vị trí các gian hàng
+        </button>
+      </div>
 
       <section id="shop-section" aria-labelledby="shop-list-title">
         <div class="shop-heading">
@@ -458,9 +484,13 @@
 
           <div class="shop-controls">
             <button id="shop-prev" type="button"
-                    aria-label="Cuộn sang trái" aria-controls="shop-list">‹</button>
+                    aria-label="Cuộn sang trái" aria-controls="shop-list">
+              ‹
+            </button>
             <button id="shop-next" type="button"
-                    aria-label="Cuộn sang phải" aria-controls="shop-list">›</button>
+                    aria-label="Cuộn sang phải" aria-controls="shop-list">
+              ›
+            </button>
           </div>
         </div>
 
@@ -468,61 +498,13 @@
              aria-label="Các gian hàng, có thể cuộn ngang"></div>
       </section>
 
-      <section id="so-do-khach" class="map-section" aria-labelledby="map-title" hidden>
-        <div class="map-head">
-          <h2 id="map-title">Sơ đồ các gian hàng đã chốt</h2>
-          <span id="map-sync-status" class="map-status">Đang cập nhật sơ đồ…</span>
-        </div>
-
-        <div class="map-legend">
-          <span><i class="map-dot booked"></i> Đã chốt</span>
-          <span><i class="map-dot vip"></i> Khu VIP</span>
-          <span><i class="map-dot"></i> Khu Thường</span>
-        </div>
-
-        <div class="map-scroll" tabindex="0" aria-label="Sơ đồ có thể cuộn ngang">
-          <div class="campus-board">
-            <div class="campus-top-layout">
-              <div>
-                <div class="landmark fence">Hàng rào</div>
-                <div class="buildings-row">
-                  <div class="landmark lotus-pond">Hồ sen</div>
-                  <div class="landmark multi-hall">Nhà đa năng</div>
-                </div>
-              </div>
-
-              <div class="landmark garden">Vườn trải nghiệm</div>
-            </div>
-
-            <div id="guest-top-stalls" class="top-stalls-row"></div>
-
-            <div class="middle-layout">
-              <div id="guest-left-stalls" class="side-column"></div>
-
-              <div class="center-yard">
-                <div class="size-oval">
-                  Kích thước mỗi gian hàng: 2 m × 3 m<br>
-                  Bề ngang 2 m, chiều sâu 3 m
-                </div>
-
-                <div class="zone-labels">
-                  <div class="zone-badge vip">Khu vực VIP <small>Khu đấu giá</small></div>
-                  <div class="school-crest">THPT<br>BÙI HỮU<br>NGHĨA</div>
-                  <div class="zone-badge">Khu vực Thường <small>Khu cố định</small></div>
-                </div>
-
-                <div class="stage-box">Khu vực sân khấu</div>
-              </div>
-
-              <div id="guest-right-stalls" class="side-column"></div>
-              <div class="landmark lawn">Bãi cỏ</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="selected-stall-note" class="selected-stall-note" aria-live="polite">
-          Bấm vào một ô trên sơ đồ để xem vị trí và tên lớp hoặc câu lạc bộ.
-        </div>
+      <section id="so-do-khach" class="map-section"
+               aria-label="Vị trí các gian hàng" hidden>
+        <figure class="stall-map">
+          <img src="./vi-tri-cac-gian-hang/so-do-mau.png"
+               alt="Sơ đồ mẫu có lối vào, sân khấu và bốn gian hàng minh họa.">
+          <figcaption>Đây là sơ đồ gian hàng mẫu</figcaption>
+        </figure>
       </section>
     </section>
 
@@ -667,12 +649,10 @@
 
     function renderShops(filter) {
       const showMap = filter === "stall";
-      mapSection.hidden = !showMap;
-      document.getElementById("shop-section").hidden = showMap;
+mapSection.hidden = !showMap;
+document.getElementById("shop-section").hidden = showMap;
 
-      if (showMap) {
-        renderMap();
-        return;
+ if (showMap) return;
       }
 
       shopList.innerHTML = shops
