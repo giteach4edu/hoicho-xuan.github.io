@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffe2df">
   <title>Khám phá gian hàng | Hội chợ Xuân 2026</title>
+  <link rel="stylesheet" href="./noi-bat/mon-noi-bat.css">
 
   <style>
     :root {
@@ -69,6 +70,7 @@
       font-size: clamp(1.75rem, 4vw, 2.7rem);
     }
 
+    #danh-sach > h1 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); }
     h2 { margin: 0; }
     .intro { margin: 0; }
 
@@ -115,13 +117,13 @@
     }
 
     .grid { display: grid; gap: 14px; }
-    #shop-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     #product-list {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
     }
 
     .card, .product { overflow: hidden; background: #fffdf8; }
     .card { display: block; color: inherit; text-decoration: none; }
+
     .card:hover {
       border-color: var(--red);
       box-shadow: 0 5px 16px #9d232218;
@@ -139,6 +141,7 @@
     }
 
     .tile-image span { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+
     .tile-image img {
       position: absolute;
       inset: 0;
@@ -150,6 +153,7 @@
     .card-copy { padding: 12px 14px; }
     .card-copy h2 { font-size: 1rem; }
     .card-copy p { margin: 4px 0 0; font-size: .92rem; }
+
     .view-menu {
       display: inline-block;
       margin-top: 10px;
@@ -160,6 +164,7 @@
 
     .demo-note { margin-top: 0; font-size: .9rem; }
     .price { color: var(--red); font-size: 1.2rem; font-weight: 800; }
+
     .stock {
       display: inline-block;
       margin-top: 6px;
@@ -171,6 +176,44 @@
     }
 
     .sold { background: #eee4df; color: #594344; }
+
+    .shop-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--red);
+    }
+
+    .shop-controls { display: flex; gap: 6px; }
+
+    .shop-controls button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--red);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .shop-controls button:disabled { opacity: .4; cursor: default; }
+
+    #shop-list {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(150px, 29%, 225px);
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: #ca7889 #f0d6d5;
+      scrollbar-width: thin;
+      padding: 3px 3px 10px;
+    }
+
+    #shop-list .card { scroll-snap-align: start; }
 
     .map-section {
       margin-top: 12px;
@@ -189,6 +232,7 @@
 
     .map-head h2 { color: var(--red); font-size: 1.25rem; }
     .map-status { color: var(--green); font-size: .9rem; font-weight: 700; }
+
     .map-legend {
       display: flex;
       flex-wrap: wrap;
@@ -199,6 +243,7 @@
     }
 
     .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
     .map-dot {
       width: 15px;
       height: 15px;
@@ -311,7 +356,6 @@
       border-radius: 5px;
       background: white;
       color: #374151;
-      font: 700 .7rem/1.1 inherit;
       font-family: inherit;
       font-size: .7rem;
       font-weight: 700;
@@ -323,6 +367,7 @@
     .top-stalls-row .guest-stall { min-height: 48px; }
     .side-column .guest-stall { min-height: 32px; }
     .guest-stall.vip { background: var(--vip); }
+
     .guest-stall.booked {
       background: var(--booked);
       border-color: var(--red);
@@ -330,6 +375,7 @@
     }
 
     .guest-stall.highlighted { background: var(--red); color: white; }
+
     .selected-stall-note {
       margin-top: 10px;
       padding: 10px 14px;
@@ -352,10 +398,6 @@
 
     footer p { margin: 4px 0; }
 
-    @media (max-width: 700px) {
-      #shop-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
     @media (max-width: 580px) {
       nav { justify-content: center; margin-bottom: 14px; }
       .filters .map-tab-btn { margin-left: 0; }
@@ -364,10 +406,6 @@
     @media (max-width: 480px) {
       #product-list { grid-template-columns: 1fr; }
     }
-    #danh-sach > h1,
-#danh-sach > h2 {
-  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-}
   </style>
 </head>
 
@@ -378,6 +416,7 @@
         <span class="flower" aria-hidden="true">🌸</span>
         Hội chợ Xuân 2026
       </a>
+
       <div class="menu">
         <a href="./index.html#gioi-thieu">Giới thiệu</a>
         <a href="./index.html#quy-dinh">Quy định chung</a>
@@ -389,10 +428,16 @@
     <section id="danh-sach" class="panel">
       <a class="back" href="./index.html">← Về trang chủ</a>
       <h1 tabindex="-1">Khám phá gian hàng</h1>
+
       <p class="intro">
         Chọn gian hàng để xem món, giá và số lượng còn.
         Mở sơ đồ để tìm vị trí các gian đã chốt.
       </p>
+
+      <section class="featured" id="featured" aria-labelledby="featured-title" hidden>
+        <h3 id="featured-title">🔥 Món nổi bật</h3>
+        <div id="featured-list" class="featured-grid"></div>
+      </section>
 
       <div class="filters" role="group" aria-label="Lọc gian hàng">
         <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
@@ -403,7 +448,21 @@
         </button>
       </div>
 
-      <div id="shop-list" class="grid"></div>
+      <section id="shop-section" aria-labelledby="shop-list-title">
+        <div class="shop-heading">
+          <h3 id="shop-list-title">Danh sách gian hàng</h3>
+
+          <div class="shop-controls">
+            <button id="shop-prev" type="button"
+                    aria-label="Cuộn sang trái" aria-controls="shop-list">‹</button>
+            <button id="shop-next" type="button"
+                    aria-label="Cuộn sang phải" aria-controls="shop-list">›</button>
+          </div>
+        </div>
+
+        <div id="shop-list" tabindex="0"
+             aria-label="Các gian hàng, có thể cuộn ngang"></div>
+      </section>
 
       <section id="so-do-khach" class="map-section" aria-labelledby="map-title" hidden>
         <div class="map-head">
@@ -427,6 +486,7 @@
                   <div class="landmark multi-hall">Nhà đa năng</div>
                 </div>
               </div>
+
               <div class="landmark garden">Vườn trải nghiệm</div>
             </div>
 
@@ -434,6 +494,7 @@
 
             <div class="middle-layout">
               <div id="guest-left-stalls" class="side-column"></div>
+
               <div class="center-yard">
                 <div class="size-oval">
                   Kích thước mỗi gian hàng: 2 m × 3 m<br>
@@ -448,6 +509,7 @@
 
                 <div class="stage-box">Khu vực sân khấu</div>
               </div>
+
               <div id="guest-right-stalls" class="side-column"></div>
               <div class="landmark lawn">Bãi cỏ</div>
             </div>
@@ -474,21 +536,31 @@
     <p>Hỗ trợ đăng ký gian hàng · Team 4Colors</p>
   </footer>
 
+  <script src="./noi-bat/mon-noi-bat.js"></script>
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxh57t8G9DK2jMTTQU_77a9LdHj0nT1X_vfqMJ1HFAbLiJh01WFzGJuVRPGB8gGoPA/exec";
 
-    const LEFT_VIP = ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"];
+    const LEFT_VIP = [
+      "V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"
+    ];
+
     const TOP_ALL = [
       "V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18",
       "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"
     ];
-    const RIGHT_STD = ["T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19"];
 
-    // Mỗi món gồm tên, giá, số lượng còn, đơn vị và số ảnh trong assets.
+    const RIGHT_STD = [
+      "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19"
+    ];
+
+    // Mỗi món gồm tên, giá, số lượng còn, đơn vị và mã ảnh.
     const shops = [
       {
-        id: "11a3", name: "11A3", type: "class",
-        category: "Nước giải khát", icon: "🍋",
+        id: "11a3",
+        name: "11A3",
+        type: "class",
+        category: "Nước giải khát",
+        icon: "🍋",
         products: [
           ["Nước chanh", 15000, 24, "ly", 1],
           ["Trà đào", 20000, 12, "ly", 2],
@@ -496,24 +568,33 @@
         ]
       },
       {
-        id: "11a4", name: "11A4", type: "class",
-        category: "Đồ ăn vặt", icon: "🍢",
+        id: "11a4",
+        name: "11A4",
+        type: "class",
+        category: "Đồ ăn vặt",
+        icon: "🍢",
         products: [
           ["Bánh tráng trộn", 18000, 16, "phần", 4],
           ["Cá viên chiên", 15000, 20, "xiên", 5]
         ]
       },
       {
-        id: "12a1", name: "12A1", type: "class",
-        category: "Bánh và mứt Tết", icon: "🌿",
+        id: "12a1",
+        name: "12A1",
+        type: "class",
+        category: "Bánh và mứt Tết",
+        icon: "🌿",
         products: [
           ["Bánh chưng", 35000, 8, "bánh", 6],
           ["Mứt dừa", 25000, 14, "gói", 7]
         ]
       },
       {
-        id: "van-nghe", name: "CLB Thủ công", type: "club",
-        category: "Đồ handmade", icon: "🌼",
+        id: "van-nghe",
+        name: "CLB Thủ công",
+        type: "club",
+        category: "Đồ handmade",
+        icon: "🌼",
         products: [
           ["Móc khóa hoa len", 25000, 10, "cái", 8],
           ["Thiệp Tết thủ công", 15000, 18, "tấm", 9]
@@ -528,6 +609,8 @@
     const mapSection = document.getElementById("so-do-khach");
     const mapStatus = document.getElementById("map-sync-status");
     const stallNote = document.getElementById("selected-stall-note");
+    const shopPrev = document.getElementById("shop-prev");
+    const shopNext = document.getElementById("shop-next");
     const filters = document.querySelectorAll("[data-filter]");
     const money = new Intl.NumberFormat("vi-VN");
 
@@ -544,10 +627,44 @@
       `;
     }
 
+    function renderFeatured() {
+      const items = typeof featuredFoods === "undefined" ? [] : featuredFoods;
+      const cards = [];
+
+      for (const item of items) {
+        const shop = shops.find(entry => entry.id === item.shopId);
+        const product = shop?.products.find(entry => entry[4] === item.image);
+        if (!product || product[2] === 0) continue;
+
+        const [name, price] = product;
+        const photo = item.photo
+          ? "./noi-bat/" + encodeURIComponent(item.photo)
+          : "./assets/mon-" + item.image + ".webp";
+
+        cards.push(`
+          <a class="featured-card" href="#${shop.id}/${item.image}">
+            <div class="tile-image" aria-hidden="true">
+              <span>${item.icon}</span>
+              <img src="${photo}" alt="" onerror="this.hidden = true">
+            </div>
+            <div>
+              ${item.hot ? '<span class="featured-hot">HOT</span>' : ''}
+              <strong>${name}</strong>
+              <span>Gian ${shop.name} · ${money.format(price)} đ</span>
+              <span class="view-menu">Xem món →</span>
+            </div>
+          </a>
+        `);
+      }
+
+      document.getElementById("featured-list").innerHTML = cards.join("");
+      document.getElementById("featured").hidden = cards.length === 0;
+    }
+
     function renderShops(filter) {
       const showMap = filter === "stall";
       mapSection.hidden = !showMap;
-      shopList.hidden = showMap;
+      document.getElementById("shop-section").hidden = showMap;
 
       if (showMap) {
         renderMap();
@@ -566,6 +683,9 @@
             </div>
           </a>
         `).join("");
+
+      shopList.scrollLeft = 0;
+      updateShopControls();
     }
 
     function renderProducts(shop) {
@@ -574,7 +694,7 @@
 
       productList.innerHTML = shop.products
         .map(([name, price, stock, unit, imageNumber]) => `
-          <article class="product">
+          <article class="product" id="mon-${imageNumber}" tabindex="-1">
             ${imageTile(shop.icon, imageNumber)}
             <div class="card-copy">
               <h2>${name}</h2>
@@ -588,11 +708,22 @@
     }
 
     function showPage(moveFocus = false) {
-      const shop = shops.find(item => item.id === location.hash.slice(1));
+      const [id, image] = location.hash.slice(1).split("/");
+      const shop = shops.find(item => item.id === id);
       listPage.hidden = Boolean(shop);
       detailPage.hidden = !shop;
 
       if (shop) renderProducts(shop);
+
+      const selectedProduct = shop && image
+        ? document.getElementById("mon-" + image)
+        : null;
+
+      if (selectedProduct) {
+        selectedProduct.focus({ preventScroll: true });
+        selectedProduct.scrollIntoView({ block: "center" });
+        return;
+      }
 
       if (moveFocus) {
         const page = shop ? detailPage : listPage;
@@ -621,7 +752,9 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "guest-stall";
-        button.classList.toggle("vip", (sheetStalls[id]?.type ?? "") === "VIP" || id.startsWith("V"));
+        button.classList.toggle(
+          "vip", sheetStalls[id]?.type === "VIP" || id.startsWith("V")
+        );
         button.classList.toggle("booked", Boolean(name));
         button.classList.toggle("highlighted", selectedStall === id);
         button.setAttribute("aria-pressed", String(selectedStall === id));
@@ -630,10 +763,12 @@
 
         button.addEventListener("click", () => {
           selectedStall = id;
+
           mapSection.querySelectorAll(".guest-stall.highlighted").forEach(previous => {
             previous.classList.remove("highlighted");
             previous.setAttribute("aria-pressed", "false");
           });
+
           button.classList.add("highlighted");
           button.setAttribute("aria-pressed", "true");
           updateStallNote();
@@ -641,11 +776,13 @@
 
         return button;
       });
+
       container.replaceChildren(...buttons);
     }
 
     function updateStallNote() {
       if (!selectedStall) return;
+
       const name = getConfirmedName(selectedStall);
       stallNote.textContent = name
         ? `${name} · Gian ${selectedStall} (${getZoneLabel(selectedStall)})`
@@ -675,15 +812,42 @@
       }
     }
 
+    function updateShopControls() {
+      shopPrev.disabled = shopList.scrollLeft <= 1;
+      shopNext.disabled =
+        shopList.scrollLeft + shopList.clientWidth >= shopList.scrollWidth - 1;
+    }
+
+    function scrollShops(direction) {
+      const card = shopList.querySelector(".card");
+      if (!card) return;
+
+      const gap = parseFloat(getComputedStyle(shopList).columnGap) || 0;
+      const distance = card.getBoundingClientRect().width + gap;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      shopList.scrollBy({
+        left: direction * distance,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    }
+
     filters.forEach(button => {
       button.addEventListener("click", () => {
         filters.forEach(item => {
           item.setAttribute("aria-pressed", String(item === button));
         });
+
         renderShops(button.dataset.filter);
       });
     });
 
+    shopPrev.addEventListener("click", () => scrollShops(-1));
+    shopNext.addEventListener("click", () => scrollShops(1));
+    shopList.addEventListener("scroll", updateShopControls);
+    new ResizeObserver(updateShopControls).observe(shopList);
+
+    renderFeatured();
     renderShops("all");
     showPage();
     loadStallMapData();
