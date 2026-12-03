@@ -1,3 +1,113 @@
+
+hiện code
+Đây là mã đã sửa cho nút “Vị trí các gian hàng”. Trong khampha.html, cô thay từ <div class="filters" ...> đến ngay trước <section id="chi-tiet" ...> bằng đoạn dưới. Đoạn này đã có đủ bốn nút, đóng đúng hàng bộ lọc và chỉ có một khung sơ đồ.
+
+      <div class="filters" role="group" aria-label="Lọc gian hàng">
+        <button type="button" data-filter="all" aria-pressed="true">
+          Tất cả
+        </button>
+
+        <button type="button" data-filter="class" aria-pressed="false">
+          Các lớp
+        </button>
+
+        <button type="button" data-filter="club" aria-pressed="false">
+          Câu lạc bộ
+        </button>
+
+        <button type="button" class="map-tab-btn"
+                data-filter="stall" aria-pressed="false">
+          Vị trí các gian hàng
+        </button>
+      </div>
+
+      <section id="shop-section" aria-labelledby="shop-list-title">
+        <div class="shop-heading">
+          <h3 id="shop-list-title">Danh sách gian hàng</h3>
+
+          <div class="shop-controls">
+            <button id="shop-prev" type="button"
+                    aria-label="Cuộn sang trái" aria-controls="shop-list">
+              ‹
+            </button>
+            <button id="shop-next" type="button"
+                    aria-label="Cuộn sang phải" aria-controls="shop-list">
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div id="shop-list" tabindex="0"
+             aria-label="Các gian hàng, có thể cuộn ngang"></div>
+      </section>
+
+      <section id="so-do-khach" class="map-section"
+               aria-label="Vị trí các gian hàng" hidden>
+        <figure class="stall-map">
+          <img src="./vi-tri-cac-gian-hang/so-do-mau.png"
+               alt="Sơ đồ mẫu có lối vào, sân khấu và bốn gian hàng minh họa.">
+          <figcaption>Đây là sơ đồ gian hàng mẫu</figcaption>
+        </figure>
+      </section>
+    </section>
+CSS cho ảnh sơ đồ: dán ngay trước </style>.
+
+.stall-map {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+.stall-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stall-map figcaption {
+  padding: 8px 12px;
+  color: #73514c;
+  text-align: center;
+  font-size: .8rem;
+}
+JavaScript: trong hàm renderShops(filter), thay khối if (showMap) { renderMap(); return; } cũ bằng:
+
+if (showMap) return;
+Hai dòng ngay trên khối đó phải có dạng này để bấm nút là hiện ảnh và ẩn dãy thẻ:
+
+mapSection.hidden = !showMap;
+document.getElementById("shop-section").hidden = showMap;
+Nếu cô đang dùng đúng bản lỗi vừa gửi, thay nguyên 
+khampha.html đã sửa
+ sẽ gọn hơn vì tệp đó đã bỏ cả phần JavaScript tải sơ đồ cũ. Ảnh cần nằm đúng đường dẫn vi-tri-cac-gian-hang/so-do-mau.png.
+
+
+khampha.html
+HTML
+Tệp đính kèm của người dùng
+
+Văn bản đã dán (1)(20261203-040947).txt
+Tài liệu
+chỉnh sao mất hết rồi. cho tôi nguyên đoạn code đúng
+Mình tìm ra lỗi trong bản cô gửi: thừa một dấu } ngay sau if (showMap) return;. Lỗi này làm JavaScript dừng, nên cả Món nổi bật và Danh sách gian hàng đều biến mất.
+
+Cô mở 
+nguyên văn mã đã sửa
+, sao chép toàn bộ rồi dán đè vào khampha.html trên GitHub. Bản này thay cả tệp, cô không cần chèn từng đoạn. Nếu còn thiếu ảnh sơ đồ hoặc thư mục noi-bat/, dùng 
+bộ tệp đầy đủ
+.
+
+Mình đã kiểm tra logic hiển thị hai món nổi bật, bốn gian hàng, nút cuộn, bộ lọc, menu và nút Vị trí các gian hàng. Bản sửa chưa được đăng lên GitHub Pages.
+
+
+khampha-code.txt
+Tài liệu
+
+
+
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -221,168 +331,25 @@
       border-top: 1px solid var(--line);
     }
 
-    .map-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-bottom: 12px;
-    }
-
-    .map-head h2 { color: var(--red); font-size: 1.25rem; }
-    .map-status { color: var(--green); font-size: .9rem; font-weight: 700; }
-
-    .map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-bottom: 12px;
-      font-size: .85rem;
-      font-weight: 700;
-    }
-
-    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-
-    .map-dot {
-      width: 15px;
-      height: 15px;
-      border-radius: 4px;
-      border: 1px solid #4b5563;
-      background: white;
-    }
-
-    .map-dot.vip { background: var(--vip); }
-    .map-dot.booked { background: var(--booked); border-color: var(--red); }
-    .map-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
-
-    .campus-board {
-      min-width: 760px;
-      padding: 12px;
-      border: 3px solid #59771c;
-      border-radius: 16px;
-      background: #9ac341;
-      color: #1f2937;
-    }
-
-    .campus-top-layout {
-      display: grid;
-      grid-template-columns: 1fr 84px;
-      gap: 8px;
-    }
-
-    .landmark, .stage-box, .zone-badge {
-      display: grid;
-      place-items: center;
-      padding: 5px;
-      border: 1.5px solid #4b5563;
-      border-radius: 6px;
-      background: white;
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .fence { min-height: 28px; margin-bottom: 6px; }
-    .buildings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .lotus-pond, .multi-hall { min-height: 42px; }
-    .lotus-pond { background: #52d1b8; }
-    .garden { background: #f59e0b; font-size: .82rem; }
-
-    .top-stalls-row {
-      display: grid;
-      grid-template-columns: repeat(16, minmax(0, 1fr));
-      gap: 4px;
-      margin: 8px 0 12px;
-    }
-
-    .middle-layout {
-      display: grid;
-      grid-template-columns: 74px 1fr 74px 48px;
-      gap: 10px;
-    }
-
-    .side-column {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .center-yard {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 6px 0;
-    }
-
-    .size-oval {
-      padding: 8px 18px;
-      border: 2px solid #4b5563;
-      border-radius: 999px;
-      background: white;
-      text-align: center;
-      font-size: .84rem;
-      font-weight: 800;
-    }
-
-    .zone-labels { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
-    .zone-badge { padding: 8px 14px; font-size: .86rem; }
-    .zone-badge.vip { background: var(--vip); }
-
-    .school-crest {
-      display: grid;
-      place-items: center;
-      width: 58px;
-      height: 58px;
-      border: 2px solid var(--red);
-      border-radius: 50%;
-      background: white;
-      color: var(--red);
-      text-align: center;
-      font-size: .6rem;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .stage-box { width: 82%; padding: 8px; }
-    .lawn { background: #a3e635; font-size: .82rem; }
-
-    .guest-stall {
-      display: grid;
-      place-items: center;
-      padding: 2px;
-      border: 1.5px solid #6b7280;
-      border-radius: 5px;
-      background: white;
-      color: #374151;
-      font-family: inherit;
-      font-size: .7rem;
-      font-weight: 700;
-      line-height: 1.1;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-    }
-
-    .top-stalls-row .guest-stall { min-height: 48px; }
-    .side-column .guest-stall { min-height: 32px; }
-    .guest-stall.vip { background: var(--vip); }
-
-    .guest-stall.booked {
-      background: var(--booked);
-      border-color: var(--red);
-      color: #7f1d1d;
-    }
-
-    .guest-stall.highlighted { background: var(--red); color: white; }
-
-    .selected-stall-note {
-      margin-top: 10px;
-      padding: 10px 14px;
+    .stall-map {
+      margin: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: white;
-      font-size: .92rem;
+      border-radius: 18px;
+      background: var(--cream);
+    }
+
+    .stall-map img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .stall-map figcaption {
+      padding: 8px 12px;
+      color: #73514c;
+      text-align: center;
+      font-size: .8rem;
     }
 
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
@@ -406,26 +373,6 @@
     @media (max-width: 480px) {
       #product-list { grid-template-columns: 1fr; }
     }
-    .stall-map {
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--cream);
-}
-
-.stall-map img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.stall-map figcaption {
-  padding: 8px 12px;
-  color: #73514c;
-  text-align: center;
-  font-size: .8rem;
-}
   </style>
 </head>
 
@@ -451,7 +398,7 @@
 
       <p class="intro">
         Chọn gian hàng để xem món, giá và số lượng còn.
-        Mở sơ đồ để tìm vị trí các gian đã chốt.
+        Mở sơ đồ để xem vị trí các gian hàng.
       </p>
 
       <section class="featured" id="featured" aria-labelledby="featured-title" hidden>
@@ -460,20 +407,10 @@
       </section>
 
       <div class="filters" role="group" aria-label="Lọc gian hàng">
-        <button type="button" data-filter="all" aria-pressed="true">
-          Tất cả
-        </button>
-
-        <button type="button" data-filter="class" aria-pressed="false">
-          Các lớp
-        </button>
-
-        <button type="button" data-filter="club" aria-pressed="false">
-          Câu lạc bộ
-        </button>
-
-        <button type="button" class="map-tab-btn"
-                data-filter="stall" aria-pressed="false">
+        <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" data-filter="class" aria-pressed="false">Các lớp</button>
+        <button type="button" data-filter="club" aria-pressed="false">Câu lạc bộ</button>
+        <button type="button" class="map-tab-btn" data-filter="stall" aria-pressed="false">
           Vị trí các gian hàng
         </button>
       </div>
@@ -481,25 +418,15 @@
       <section id="shop-section" aria-labelledby="shop-list-title">
         <div class="shop-heading">
           <h3 id="shop-list-title">Danh sách gian hàng</h3>
-
           <div class="shop-controls">
-            <button id="shop-prev" type="button"
-                    aria-label="Cuộn sang trái" aria-controls="shop-list">
-              ‹
-            </button>
-            <button id="shop-next" type="button"
-                    aria-label="Cuộn sang phải" aria-controls="shop-list">
-              ›
-            </button>
+            <button id="shop-prev" type="button" aria-label="Cuộn sang trái" aria-controls="shop-list">‹</button>
+            <button id="shop-next" type="button" aria-label="Cuộn sang phải" aria-controls="shop-list">›</button>
           </div>
         </div>
-
-        <div id="shop-list" tabindex="0"
-             aria-label="Các gian hàng, có thể cuộn ngang"></div>
+        <div id="shop-list" tabindex="0" aria-label="Các gian hàng, có thể cuộn ngang"></div>
       </section>
 
-      <section id="so-do-khach" class="map-section"
-               aria-label="Vị trí các gian hàng" hidden>
+      <section id="so-do-khach" class="map-section" aria-label="Vị trí các gian hàng" hidden>
         <figure class="stall-map">
           <img src="./vi-tri-cac-gian-hang/so-do-mau.png"
                alt="Sơ đồ mẫu có lối vào, sân khấu và bốn gian hàng minh họa.">
@@ -524,21 +451,6 @@
 
   <script src="./noi-bat/mon-noi-bat.js"></script>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxh57t8G9DK2jMTTQU_77a9LdHj0nT1X_vfqMJ1HFAbLiJh01WFzGJuVRPGB8gGoPA/exec";
-
-    const LEFT_VIP = [
-      "V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"
-    ];
-
-    const TOP_ALL = [
-      "V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18",
-      "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"
-    ];
-
-    const RIGHT_STD = [
-      "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19"
-    ];
-
     // Mỗi món gồm tên, giá, số lượng còn, đơn vị và mã ảnh.
     const shops = [
       {
@@ -593,15 +505,11 @@
     const shopList = document.getElementById("shop-list");
     const productList = document.getElementById("product-list");
     const mapSection = document.getElementById("so-do-khach");
-    const mapStatus = document.getElementById("map-sync-status");
-    const stallNote = document.getElementById("selected-stall-note");
     const shopPrev = document.getElementById("shop-prev");
     const shopNext = document.getElementById("shop-next");
     const filters = document.querySelectorAll("[data-filter]");
     const money = new Intl.NumberFormat("vi-VN");
 
-    let sheetStalls = {};
-    let selectedStall = null;
 
     function imageTile(icon, imageNumber) {
       return `
@@ -649,11 +557,10 @@
 
     function renderShops(filter) {
       const showMap = filter === "stall";
-mapSection.hidden = !showMap;
-document.getElementById("shop-section").hidden = showMap;
+      mapSection.hidden = !showMap;
+      document.getElementById("shop-section").hidden = showMap;
 
- if (showMap) return;
-      }
+      if (showMap) return;
 
       shopList.innerHTML = shops
         .filter(shop => filter === "all" || shop.type === filter)
@@ -716,86 +623,6 @@ document.getElementById("shop-section").hidden = showMap;
       }
     }
 
-    function getZoneLabel(id) {
-      if (LEFT_VIP.includes(id)) return "Cột bên trái · Khu VIP";
-      if (TOP_ALL.includes(id)) {
-        return id.startsWith("V") ? "Hàng trên · Khu VIP" : "Hàng trên · Khu Thường";
-      }
-      return "Cột bên phải · Khu Thường";
-    }
-
-    function getConfirmedName(id) {
-      const info = sheetStalls[id];
-      return info?.status === "Đã chốt" ? String(info.className ?? "").trim() : "";
-    }
-
-    function renderStallGroup(containerId, ids) {
-      const container = document.getElementById(containerId);
-      const buttons = ids.map(id => {
-        const name = getConfirmedName(id);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "guest-stall";
-        button.classList.toggle(
-          "vip", sheetStalls[id]?.type === "VIP" || id.startsWith("V")
-        );
-        button.classList.toggle("booked", Boolean(name));
-        button.classList.toggle("highlighted", selectedStall === id);
-        button.setAttribute("aria-pressed", String(selectedStall === id));
-        button.setAttribute("aria-label", name ? `${id} · ${name}` : id);
-        button.textContent = name || id;
-
-        button.addEventListener("click", () => {
-          selectedStall = id;
-
-          mapSection.querySelectorAll(".guest-stall.highlighted").forEach(previous => {
-            previous.classList.remove("highlighted");
-            previous.setAttribute("aria-pressed", "false");
-          });
-
-          button.classList.add("highlighted");
-          button.setAttribute("aria-pressed", "true");
-          updateStallNote();
-        });
-
-        return button;
-      });
-
-      container.replaceChildren(...buttons);
-    }
-
-    function updateStallNote() {
-      if (!selectedStall) return;
-
-      const name = getConfirmedName(selectedStall);
-      stallNote.textContent = name
-        ? `${name} · Gian ${selectedStall} (${getZoneLabel(selectedStall)})`
-        : `Gian ${selectedStall} (${getZoneLabel(selectedStall)}) · Chưa chốt đơn vị.`;
-    }
-
-    function renderMap() {
-      renderStallGroup("guest-left-stalls", LEFT_VIP);
-      renderStallGroup("guest-top-stalls", TOP_ALL);
-      renderStallGroup("guest-right-stalls", RIGHT_STD);
-      updateStallNote();
-    }
-
-    async function loadStallMapData() {
-      try {
-        const response = await fetch(API_URL);
-        if (!response.ok) throw new Error("Không tải được sơ đồ");
-
-        const data = await response.json();
-        if (!data.ok || !data.stalls) throw new Error("Thiếu dữ liệu gian hàng");
-
-        sheetStalls = data.stalls;
-        mapStatus.textContent = "Đã cập nhật danh sách chốt";
-        if (!mapSection.hidden) renderMap();
-      } catch {
-        mapStatus.textContent = "Chưa tải được dữ liệu mới";
-      }
-    }
-
     function updateShopControls() {
       shopPrev.disabled = shopList.scrollLeft <= 1;
       shopNext.disabled =
@@ -834,8 +661,6 @@ document.getElementById("shop-section").hidden = showMap;
     renderFeatured();
     renderShops("all");
     showPage();
-    loadStallMapData();
-    setInterval(loadStallMapData, 10000);
     window.addEventListener("hashchange", () => showPage(true));
   </script>
 </body>
