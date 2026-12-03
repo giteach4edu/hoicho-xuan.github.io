@@ -312,6 +312,110 @@ nav a.nav-button:focus-visible {
   padding-inline: 5px;
   gap: 4px;
 }
+    .hero-register {
+  cursor: pointer;
+}
+
+.commerce-dialog {
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(14px, 4vw, 28px);
+  overflow: auto;
+  border: 1px solid #e8bdb3;
+  border-radius: 22px;
+  background: #fff9f2;
+  color: #422823;
+  box-shadow: 0 18px 60px #49241f40;
+}
+
+.commerce-dialog::backdrop {
+  background: #40282066;
+}
+
+.commerce-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.commerce-header h2 {
+  margin: 0;
+  color: #a8222b;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+}
+
+.commerce-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a8222b;
+  font-family: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.commerce-close:hover {
+  background: #ffe5dd;
+}
+
+.commerce-notice {
+  padding: 14px;
+  border-radius: 16px;
+  background: #fde9d2;
+  font-size: .95rem;
+}
+
+.commerce-notice h3 {
+  margin: 0;
+  color: #9e1825;
+  font-size: 1.05rem;
+}
+
+.commerce-notice p {
+  margin: 10px 0 0;
+}
+
+.commerce-notice a {
+  font-weight: 700;
+}
+
+.commerce-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.commerce-actions .cta {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 62px;
+  padding: 7px 8px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: clamp(.8rem, 3vw, 1.05rem);
+  line-height: 1.2;
+}
+
+.commerce-actions button:disabled {
+  background: #fff0eb;
+  color: #9e1825;
+}
+
+.commerce-actions small {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f9d9d5;
+  font-size: .75rem;
+  font-weight: 600;
+}
   </style>
 </head>
 
@@ -362,9 +466,11 @@ nav a.nav-button:focus-visible {
     </button>
   </div>
 
-  <a class="cta cta-outline hero-register" href="./dang-ky/index.html">
-    Đăng ký gian hàng
-  </a>
+<button class="cta cta-outline hero-register" type="button"
+        aria-haspopup="dialog"
+        onclick="document.getElementById('commerce-dialog').showModal()">
+  <span aria-hidden="true">🛍️</span> Góc thương mại
+</button>
 </div>
 
         <p class="trial-note">Bản thử nghiệm · Dữ liệu minh họa</p>
@@ -386,6 +492,42 @@ nav a.nav-button:focus-visible {
   <form method="dialog">
     <button type="submit" class="cta" autofocus>Đóng</button>
   </form>
+</dialog>
+    <dialog class="commerce-dialog" id="commerce-dialog"
+        aria-labelledby="commerce-title">
+  <div class="commerce-header">
+    <h2 id="commerce-title">
+      <span aria-hidden="true">🛍️</span> Góc thương mại
+    </h2>
+
+    <form method="dialog">
+      <button class="commerce-close" type="submit"
+              aria-label="Đóng Góc thương mại" autofocus>×</button>
+    </form>
+  </div>
+
+  <div class="commerce-notice">
+    <h3><span aria-hidden="true">📌</span> Lưu ý trước khi thực hiện</h3>
+    <p>
+      Vui lòng đọc
+      <a href="#quy-dinh"
+         onclick="document.getElementById('commerce-dialog').close()">
+        quy định và điều khoản của hội chợ
+      </a>
+      trước khi đăng ký gian hàng hoặc đặt vé.
+    </p>
+    <p>
+      Thông tin bạn cung cấp chỉ được sử dụng để xác nhận đăng ký,
+      đặt vé và hỗ trợ trong khuôn khổ hội chợ.
+    </p>
+  </div>
+
+  <div class="commerce-actions">
+    <a class="cta" href="./dang-ky/index.html">Đăng ký gian hàng</a>
+    <button class="cta cta-outline" type="button" disabled>
+      Sạp vé <small>Sắp mở</small>
+    </button>
+  </div>
 </dialog>
     <div class="hero-feedback">
       <a class="feedback-button" href="https://forms.gle/86zGE4Ak6dQYU3XEA">
