@@ -271,11 +271,19 @@
         <h1 tabindex="-1">Hội chợ Xuân <span>2026</span></h1>
 
         <div class="hero-actions">
-          <a class="cta" href="./khampha.html">Khám phá gian hàng</a>
-          <a class="cta cta-outline" href="./dang-ky/index.html">
-            Đăng ký gian hàng
-          </a>
-        </div>
+  <div class="hero-action-row">
+    <a class="cta" href="./khampha.html">Khám phá gian hàng</a>
+
+    <button type="button" class="cta cta-outline"
+            onclick="document.getElementById('fair-dialog').showModal()">
+      <span aria-hidden="true">📣</span> Thông tin hội chợ
+    </button>
+  </div>
+
+  <a class="cta cta-outline hero-register" href="./dang-ky/index.html">
+    Đăng ký gian hàng
+  </a>
+</div>
 
         <p class="trial-note">Bản thử nghiệm · Dữ liệu minh họa</p>
       </div>
@@ -284,29 +292,19 @@
            src="./assets/anhnenxuan.png"
            alt="Các bạn học sinh chibi bên gian hàng Hội chợ Xuân">
     </section>
-<section class="fair-overview" aria-labelledby="fair-overview-title">
-  <h2 id="fair-overview-title">🌸 Thông tin hội chợ</h2>
+<dialog id="fair-dialog" aria-labelledby="fair-dialog-title">
+  <h2 id="fair-dialog-title">
+    <span aria-hidden="true">📣</span> Thông tin hội chợ
+  </h2>
 
-  <p class="fair-description">
-    Ghé thăm các gian hàng của các lớp và câu lạc bộ tại Hội chợ Xuân 2026.
-  </p>
+  <p><strong>Chương trình:</strong> Hội chợ Xuân 2026</p>
+  <p><strong>Địa điểm:</strong> Trường THPT Bùi Hữu Nghĩa, Cần Thơ</p>
+  <p><strong>Thời gian:</strong> Sẽ cập nhật theo thông báo của Ban tổ chức.</p>
 
-  <dl class="fair-facts">
-    <div>
-      <dt>📍 Địa điểm</dt>
-      <dd>Trường THPT Bùi Hữu Nghĩa, Cần Thơ</dd>
-    </div>
-    <div>
-      <dt>🗓️ Thời gian</dt>
-      <dd>Sẽ cập nhật theo thông báo của Ban tổ chức.</dd>
-    </div>
-  </dl>
-
-  <div class="fair-links">
-    <a href="./khampha.html">Khám phá gian hàng →</a>
-    <a href="./khampha.html">Xem sơ đồ và vị trí các gian →</a>
-  </div>
-</section>
+  <form method="dialog">
+    <button type="submit" class="cta" autofocus>Đóng</button>
+  </form>
+</dialog>
     <div class="hero-feedback">
       <a class="feedback-button" href="https://forms.gle/86zGE4Ak6dQYU3XEA">
         <span aria-hidden="true">💬</span>
