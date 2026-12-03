@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sạp vé | Hội chợ Xuân 2026</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #ffdce1, #fff3e6);
+      color: #572b26;
+      font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 550px);
+      padding: clamp(20px, 5vw, 32px);
+      border: 1px solid #eab3ad;
+      border-radius: 24px;
+      background: #fff9f0;
+      box-shadow: 0 16px 40px #572b2620;
+    }
+
+    a, h1 { color: #a8222b; }
+    h1 { margin: 12px 0 8px; }
+
+    .status {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fbe5e2;
+      color: #752936;
+      font-weight: 700;
+    }
+
+    .status.open {
+      background: #e2efda;
+      color: #2e5733;
+    }
+
+    .ticket {
+      padding: 14px;
+      border: 1px dashed #cc8b8c;
+      border-radius: 14px;
+      background: #fde9d6;
+      text-align: center;
+    }
+
+    .ticket h2 { margin: 0; font-size: 1rem; }
+    .ticket strong { color: #a8222b; font-size: 1.75rem; }
+    ol { padding-left: 22px; }
+
+    .order {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #a8222b;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <a href="../index.html">← Về trang chủ</a>
+    <h1>🎟️ Sạp vé</h1>
+    <p class="status" id="sale-status" role="status">Chưa mở đặt trước</p>
+
+    <section class="ticket" aria-labelledby="ticket-name">
+      <h2 id="ticket-name">Vé đặt trước dành cho học sinh của trường</h2>
+      <strong id="ticket-price"></strong>
+    </section>
+
+    <p id="sale-window">Thời gian đặt trước sẽ được Ban tổ chức công bố.</p>
+
+    <ol>
+      <li>Điền thông tin và chuyển khoản theo hướng dẫn trong biểu mẫu.</li>
+      <li>Nhận vé QR qua email sau khi Ban tổ chức xác nhận thanh toán.</li>
+    </ol>
+
+    <a class="order" id="ticket-order" hidden>Đặt vé học sinh</a>
+  </main>
+
+  <script>
+    // Cô sửa giá, link Google Forms và thời gian tại đây.
+    // Nhập giờ Việt Nam theo dạng YYYY-MM-DDTHH:mm:ss+07:00.
+    const ticketSale = {
+      price: 10000,
+      formUrl: "",
+      opensAt: "",
+      closesAt: ""
+    };
+
+    const saleStatus = document.getElementById("sale-status");
+    const saleWindow = document.getElementById("sale-window");
+    const orderLink = document.getElementById("ticket-order");
+
+    const opens = Date.parse(ticketSale.opensAt);
+    const closes = Date.parse(ticketSale.closesAt);
+    const scheduled =
+      Number.isFinite(opens) && Number.isFinite(closes) && opens < closes;
+    const formUrl = ticketSale.formUrl.trim();
+
+    const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "Asia/Ho_Chi_Minh"
+    });
+
+    document.getElementById("ticket-price").textContent =
+      new Intl.NumberFormat("vi-VN").format(ticketSale.price) + " đ / vé";
+
+    if (scheduled) {
+      saleWindow.textContent =
+        "Thời gian đặt trước: " +
+        dateFormat.format(opens) + " – " + dateFormat.format(closes);
+    }
+
+    function refreshSale() {
+      const now = Date.now();
+      const ended = scheduled && now >= closes;
+      const open = scheduled && now >= opens && !ended && Boolean(formUrl);
+
+      const message = open
+        ? "Đang mở đặt trước"
+        : ended
+          ? "Đã kết thúc đặt vé trước"
+          : "Chưa mở đặt trước";
+
+      if (saleStatus.textContent !== message) {
+        saleStatus.textContent = message;
+      }
+
+      saleStatus.classList.toggle("open", open);
+      orderLink.hidden = !open;
+
+      if (open) {
+        orderLink.href = formUrl;
+      } else {
+        orderLink.removeAttribute("href");
+      }
+
+      return open;
+    }
+
+    orderLink.addEventListener("click", event => {
+      if (!refreshSale()) event.preventDefault();
+    });
+
+    refreshSale();
+    setInterval(refreshSale, 1000);
+  </script>
+</body>
+</html>
