@@ -489,7 +489,7 @@ nav a.nav-button:focus-visible {
 </button>
 </div>
 
-        <p class="trial-note">Đây là bản thư nghiệm-Các dữ liệu là minh họa</p>
+        <p class="trial-note">Đây là bản thư nghiệm - Các dữ liệu là minh họa</p>
       </div>
 
       <img class="hero-img"
@@ -528,7 +528,7 @@ nav a.nav-button:focus-visible {
       Vui lòng đọc
       <a href="#quy-dinh"
          onclick="document.getElementById('commerce-dialog').close()">
-        quy định và điều khoản của hội chợ
+        quy định và điều khoản
       </a>
       trước khi đăng ký gian hàng hoặc đặt vé.
     </p>
@@ -544,6 +544,17 @@ nav a.nav-button:focus-visible {
       Sạp vé <small>Sắp mở</small>
     </button>
   </div>
+</dialog>
+    <dialog id="commerce-rules-dialog" class="commerce-dialog"
+        aria-labelledby="commerce-rules-title">
+  <h2 id="commerce-rules-title">📋 Quy định và điều khoản</h2>
+
+  <div id="commerce-rules-content" class="rules-scroll" tabindex="0"
+       role="region" aria-label="Nội dung quy định có thể cuộn"></div>
+
+  <form method="dialog" class="rules-footer">
+    <button type="submit" class="cta">Đã đọc</button>
+  </form>
 </dialog>
     <div class="hero-feedback">
       <a class="feedback-button" href="https://forms.gle/86zGE4Ak6dQYU3XEA">
@@ -611,6 +622,27 @@ nav a.nav-button:focus-visible {
 
     showPage();
     window.addEventListener("hashchange", () => showPage(true));
+ function openCommerceRules() {
+  const source = document.getElementById("quy-dinh");
+  const content = document.getElementById("commerce-rules-content");
+  const dialog = document.getElementById("commerce-rules-dialog");
+
+  const copy = source.cloneNode(true);
+
+  // Bỏ nút Về trang chủ và tiêu đề cũ khỏi phần hiển thị trong hộp.
+  copy.querySelector('a[href="#trang-chu"]')?.remove();
+  copy.querySelector("h2")?.remove();
+
+  // Tránh trùng ID với phần Quy định chung đang có trên trang.
+  copy.querySelectorAll("[id]").forEach(element => {
+    element.removeAttribute("id");
+  });
+
+  content.replaceChildren(...copy.childNodes);
+  dialog.showModal();
+  content.focus();
+  content.scrollTop = 0;
+}
   </script>
 </body>
 </html>
