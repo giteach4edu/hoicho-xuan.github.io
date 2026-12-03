@@ -432,6 +432,42 @@ nav a.nav-button:focus-visible {
   font-size: .75rem;
   font-weight: 600;
 }
+    .rules-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a8222b;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#commerce-rules-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+}
+
+.rules-scroll {
+  max-height: 55vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid #efcec4;
+  border-radius: 12px;
+  background: #fffaf5;
+}
+
+.rules-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.rules-footer .cta {
+  font-family: inherit;
+  cursor: pointer;
+}
   </style>
 </head>
 
@@ -526,10 +562,10 @@ nav a.nav-button:focus-visible {
     <h3><span aria-hidden="true">📌</span> Lưu ý trước khi thực hiện</h3>
     <p>
       Vui lòng đọc
-      <a href="#quy-dinh"
-         onclick="document.getElementById('commerce-dialog').close()">
-        quy định và điều khoản
-      </a>
+     <button type="button" class="rules-link" aria-haspopup="dialog"
+        onclick="openCommerceRules()">
+  quy định và điều khoản của hội chợ
+</button>
       trước khi đăng ký gian hàng hoặc đặt vé.
     </p>
     <p>
@@ -544,6 +580,17 @@ nav a.nav-button:focus-visible {
       Sạp vé <small>Sắp mở</small>
     </button>
   </div>
+</dialog>
+    <dialog id="commerce-rules-dialog" class="commerce-dialog"
+        aria-labelledby="commerce-rules-title">
+  <h2 id="commerce-rules-title">📋 Quy định và điều khoản</h2>
+
+  <div id="commerce-rules-content" class="rules-scroll" tabindex="0"
+       role="region" aria-label="Nội dung quy định có thể cuộn"></div>
+
+  <form method="dialog" class="rules-footer">
+    <button type="submit" class="cta">Đã đọc</button>
+  </form>
 </dialog>
     <dialog id="commerce-rules-dialog" class="commerce-dialog"
         aria-labelledby="commerce-rules-title">
@@ -623,6 +670,27 @@ nav a.nav-button:focus-visible {
     showPage();
     window.addEventListener("hashchange", () => showPage(true));
  function openCommerceRules() {
+  const source = document.getElementById("quy-dinh");
+  const content = document.getElementById("commerce-rules-content");
+  const dialog = document.getElementById("commerce-rules-dialog");
+
+  const copy = source.cloneNode(true);
+
+  // Bỏ nút Về trang chủ và tiêu đề cũ khỏi phần hiển thị trong hộp.
+  copy.querySelector('a[href="#trang-chu"]')?.remove();
+  copy.querySelector("h2")?.remove();
+
+  // Tránh trùng ID với phần Quy định chung đang có trên trang.
+  copy.querySelectorAll("[id]").forEach(element => {
+    element.removeAttribute("id");
+  });
+
+  content.replaceChildren(...copy.childNodes);
+  dialog.showModal();
+  content.focus();
+  content.scrollTop = 0;
+}
+    function openCommerceRules() {
   const source = document.getElementById("quy-dinh");
   const content = document.getElementById("commerce-rules-content");
   const dialog = document.getElementById("commerce-rules-dialog");
