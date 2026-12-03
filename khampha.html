@@ -576,7 +576,7 @@
               <h2>${name}</h2>
               <div class="price">${money.format(price)} đ / ${unit}</div>
               <span class="stock ${stock === 0 ? "sold" : ""}">
-                ${stock === 0 ? "Hết hàng" : \`Còn ${stock} ${unit}\`}
+                ${stock === 0 ? "Hết hàng" : "Còn " + stock + " " + unit}
               </span>
             </div>
           </article>
